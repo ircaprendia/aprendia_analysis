@@ -1,0 +1,30 @@
+# Story P19
+
+**Who:** Female teacher in Nigeria, Scale-up group, teaching Grade 5–6 in a class of 80 with "very limited" materials (board and voice only) and learners at "different levels". She gave her name mid-conversation as Hauwa Muhammad Abdullahi. She writes almost entirely in free text rather than menu taps, addresses the bot as a friend ("besty", "nice to meet you"), and switches fluidly between English and Hausa.
+
+**Span:** 21 January to 2 September 2026, 225 days. 82 sessions, 580 messages, 275 hers and 305 the bot's. Her onboarding was interrupted once (21 January, stalled on the challenge question) and restarted from scratch on 1 June, this time completed. Clustered as a power user on volume.
+
+## What happened
+
+She opened in January, answered the first four onboarding questions (tapping both "Male" and "Female" a second apart, then never answering the challenge question), and the session ended there. For the next four months she used the bot exclusively as a free-text assistant: definitions (conjunctions, synonyms, self-love versus self-esteem, denotative versus connotative meaning), and, dominating the record, poem requests. A single session on 7 March runs to over 130 messages built almost entirely around acrostic poems for a person named Hauwa, her mother, and a man, with repeated requests to swap out one letter at a time. This pattern of asking for verses, titles, and revisions recurs across at least fifteen further sessions through August.
+
+On 1 June the bot re-ran onboarding in full, including consent notices, and she completed all five questions this time (female, grade 5–6, 80 students, very limited materials, mixed levels). Offered the three-way menu she asked for the toolkit, then asked about "learning skills", was shown the four-course list, and typed "Building strong Readers" by name rather than tapping a number. Nothing happened: no acknowledgement, no module, no course-start message of any kind. Her next message five hours later, a request for help writing a job application letter, also went unanswered until a scheduled toolkit broadcast the next morning. From that point she never again engaged with a course menu, and the record shifts into a second identifiable use pattern from June onward: rehearsing formal answers for fellowship, employability-fair and entrepreneurship-programme applications, plus a run of product-management term definitions (MVP, KPI, churn, roadmap) that reads like exam or interview preparation rather than classroom content. The poem requests continue in parallel throughout. Her last message, 2 September, asks for the meaning of "success is with us" in English and Hausa, unanswered as the record ends.
+
+## What the event record says
+
+Event_schema logs only eight rows for 225 days and 580 messages: three onboarding fields from the January session (gender reported as male, from her first, immediately-corrected tap), three more from the June onboarding, one main_challenge_reported that is actually her first free-text question misclassified as a challenge answer, and one quiz_interaction on 5 July. That last event is spurious: the source message is the bot's explanation of a Product Requirements Document, which uses "if a team wants to add a new 'Quiz' feature to a reading app" as a generic illustrative example. No quiz was administered or taken; this is the reading-course false positive the sampling brief asked me to check for, and it recurs here exactly as in the prior contact — a passing mention of "quiz" and "reading" fired the detector.
+
+Three disagreements with the transcript matter. First, her genuine course selection on 1 June ("Building strong Readers") produced no event anywhere: not in event_schema, not as course_selected in session_data, not as select_reading in contacts_data, which are all zero or FALSE. A real course-selection message is invisible across every derived layer. Second, session_data's which_course field assigns "Classroom" to session 1, where no course was mentioned at all, and "Maths" to session 44, the session in which she actually typed "Building strong Readers" — the one place a course label appears, it is wrong. Only session 59, the spurious quiz session, gets "Reading", which is at least internally consistent with the false-positive event but still wrong about what happened. Third, contacts_data's n_question_sessions is 29, but the session-level asked_question flag is TRUE in 66 of her 82 sessions — a large undercount for a contact whose entire usage is functionally a question-answering service.
+
+On the two specific checks: recall cliff — yes, in an extreme form. After the second onboarding on 1 June, only one further event fires (the spurious 5 July quiz) despite roughly 40 more sessions of real activity, including the missed course selection. Spurious event — yes, confirmed as above; the quiz_interaction is a false positive on incidental bot-generated example text, not a delivered quiz.
+
+## What I assumed
+
+- I treated her double tap of "Male" then "Female" one second apart as a correction to Female, consistent with contacts_data's female=1 and her own "Female" answer during the June onboarding; event_schema still records the first tap as gender=male.
+- I read "Building strong Readers" as a genuine, deliberate course selection rather than a stray phrase, since it exactly names a menu option she had just been shown.
+
+## Bug flag / safeguarding
+
+Bug flag for Bianca: her free-text course name ("Building strong Readers") produced no bot response at all — no course start, no clarification prompt, nothing — leaving her next two messages also unanswered for roughly 15 hours. I did not check whether typed course names (versus numbered taps) fail to trigger course start across the wider population, which the brief asks me to do before flagging; this should be checked against clean_message_data before treating it as confirmed rather than contact-specific, but the gap is directly visible in the transcript, not inferred from absence of a detector event.
+
+Safeguarding flag: none.

@@ -1,0 +1,61 @@
+# Story P5
+
+**Who:** Male Primary 5 teacher, class of 40, Nigeria, Scale-up group. Gave conflicting material answers across two onboardings — first "very limited: board and voice", then "few materials". Learner level also conflicts: first that most students follow the lesson, second that many need extra help. Never stated a challenge of his own; the bot's own challenge menus went unanswered every time.
+
+**Span:** 25 May to 30 July 2026, 67 days. 13 sessions, 93 messages. Last message he sent was 5 July; the final three sessions are unanswered bot prompts. Seven of the 13 sessions contain a single outbound bot message and no reply.
+
+## What happened
+
+He opened the conversation himself with a greeting on 25 May and worked through setup in one long sitting of twenty messages. The privacy gate caught him once: after agreeing to begin, he typed a menu request instead of consent, was told to type yes, and complied a minute later. He then answered all five profile questions, using free text where the bot had offered numbers ("grade level 5", "40 Student") and numbers where it offered a list. Setup closed with the three-way offer — learn a skill, solve a challenge, classroom toolkit — and he stopped there. No selection.
+
+Four days later a product-update message arrived. He replied with a 1 four hours after it, in a new session, and got the four-course list. He did not pick a course. The list itself is worth noting: the wellbeing course was described with reading-course wording, so the choice he was being asked to make did not read cleanly.
+
+Two days later, an incoming message with no recoverable content. Then nothing from him for a fortnight while three bot prompts went unanswered.
+
+On 16 June he answered another update message with a 1 and was sent back to the start — the welcome and the privacy notice again, this time split across six rapid messages. He agreed and the session stopped there. Ten days later he arrived with a genuine question about how to teach a topic, and was told to answer with a valid option, then pushed through the entire privacy notice and all five profile questions a second time. This time he gave different answers. At the end of that repeat setup the bot offered four courses and he chose 1, maths. The first module opened, defined number sense, and asked him to name a daily routine where his students already count. He answered with a single word naming a different branch of mathematics. The bot reframed, explained that Primary 5 builds toward that through counting and pattern work, and asked the routine question again. He never answered. That is the only course content he ever saw.
+
+The heaviest session came on 5 July and had nothing to do with the course. He asked what blended learning is, then how to manage a flipped classroom, then twice in the same second for the procedure. He got long, structured, low-resource-specific replies, sprinkled with Hausa honorifics and praise phrases he had never supplied a basis for. The bot answered the duplicated question twice, producing two near-identical six-step procedures back to back. He sent nothing further. Three bot prompts on 2 and 9 July and 30 July drew no reply.
+
+## What the event record says
+
+The event record and the conversation disagree in several places.
+
+The five onboarding events are captured from the 25 May setup only. The second setup on 26 June, which produced different answers on materials and learner level, generated no events. The stored contact profile therefore carries the May answers, and the change is invisible downstream.
+
+`course_start` = maths is correctly detected for 26 June. But the contact-level module counters are all zero, including every maths module flag, and `n_module_sessions` is 0 — despite the record showing module one content delivered and a reflection prompt answered. A course start with no module start is a detection gap, not a behaviour.
+
+`which_course` is populated on twelve of thirteen sessions with values that contradict the record: "Classroom" or "Reading" on sessions where nothing was selected, and "Reading" on the session where he actually chose maths. `course_selected` is FALSE everywhere, including that session.
+
+`asked_question` is TRUE on all seven empty bot-outreach sessions and FALSE on the two sessions where he most clearly asked things. It looks inverted or defaulted.
+
+Session 9 is typed "User onboarding" although it contains the course selection and the module. Session 11 is typed "Question asking / Classroom management"; the questions were about blended and flipped instruction, which is a method topic, and the bot answered the first one in a maths frame.
+
+Cluster labels contradict each other: `cluster_label` is "Occasional users" and `cluster_group_label` is "Power users".
+
+## What is ambiguous
+
+Whether he ever intended to take a course. He typed 1 three times at three different menus, each time meaning something different in that menu's numbering, and only once did it land on a course. Consistent with a man choosing the first option to see what happens, and equally consistent with genuine interest repeatedly derailed by re-onboarding.
+
+Whether the maths course was abandoned or interrupted. He answered the reflection prompt off-target, was corrected, and vanished for nine days — then returned with unrelated questions. Consistent with disengagement from the course; also consistent with the correction landing as a rebuke, or with the session simply ending for reasons outside the app.
+
+Whether the 5 July silence is an ending. He was mid-flow, had asked three questions in an hour, received a duplicated answer, and stopped. Airtime, the school day, the duplication itself, or satisfaction all fit. The record cannot separate them.
+
+Whether the two different onboarding profiles reflect a changed classroom, imprecise recall, or answering by whichever format felt easier that day.
+
+## What an interviewer should ask
+
+What did he think the three-option menu was offering, and why did he not choose after the first setup?
+
+When the bot restarted him from the beginning on 16 June and again on 26 June, did he notice it was repeating, and what did he make of that?
+
+The maths module asked about counting routines and he replied with algebra. What was he answering — the question, or something he wanted to ask about?
+
+Blended and flipped learning are not in the course catalogue. Where did those questions come from, and did the answers change anything he did in class?
+
+## Doesn't fit
+
+He is not a course learner and not a lapsed one either. He answered profile questions willingly, twice, at length, and gave the app more setup effort than most of what followed. His one substantial use was as a reference tool for pedagogy vocabulary that the product does not teach. The bot's own outreach — seven prompts, all menu-shaped, all unanswered — never once matched what he came for.
+
+The bot's use of Hausa honorifics and praise language is unexplained by anything he sent. He never gave a name or a language. Worth checking whether that is inferred from the phone number or from something else.
+
+**Safeguarding flag:** none

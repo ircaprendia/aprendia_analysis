@@ -1,0 +1,28 @@
+# Story P17
+
+**Who:** Female Nigerian teacher, self-described grade shifted across three onboardings — Primary 3, 47 students, "many materials" in May 2026; Primary 3, 47 students, "some" materials, "needs extra help" learners in June 2026; Primary six, 64 students, "very limited" materials in August 2026. Northeast Nigeria context (bot addresses her as Malam/Malama, switches into Hausa unprompted). Sampled for the wellbeing_course bucket.
+
+**Span:** 4 September 2025 to 1 September 2026. 36 sessions, 386 messages.
+
+## What happened
+
+She opened in September 2025 with scattered ad hoc classroom questions (a late-enrolling learner, calming the class after break, addition ideas with no materials, "what is a noun") across four short sessions, then went quiet for four months. She resumed in May 2026 exploring the menu, stumbled through several failed menu taps, then onboarded fully and chose Teacher Wellbeing — the target course for this sample. She reached Module 1's first two strategies (Notice Stress Signals, Mental Reset) before diverting mid-reflection to the menu and starting Math for Every Learner instead, working through all five math domains with her own classroom examples. A second full onboarding on 3 June (this time under "some" materials and "needs extra help" learners) was followed by ad hoc Solve-a-Challenge and Classroom Toolkit use — large-class strategies, late-enrollee support, energizers — largely in a mix of English and Hausa, with no return to Wellbeing. A third full onboarding on 12 August, after an explicit `/Reset`, led her to select Classroom Management (Healing Classrooms) instead; she got Module 1 ("Creating Safety and Predictability") twice (a genuine mid-session restart), interleaved with more Solve-a-Challenge and Toolkit requests for her much larger reported class. From late August she tapered into pure definitional Q&A (stewardship, gender, integrity, climate change, strengths/weaknesses) in English and Hausa, ending 1 September with a Hausa translation reply. She never engaged the Reading course at all, and never reached a quiz.
+
+## 🧩 Event schema
+
+Three course_start events fire, all genuine and correctly matched to real selections: wellbeing (21 May, matches her picking Teacher Wellbeing and reaching Module 1), maths (22 May, matches her picking Math for Every Learner), and classroom_sel (12 August, matches her picking Classroom Management). No spurious course_start anywhere. But `session_data.csv`'s `which_course` field is close to unusable for her: "Reading" is logged for five sessions (2, 3, 9, 10, 16) despite her never once engaging Building Strong Readers — including the two sessions where she actually started Wellbeing (session 9) and Maths (session 10), both mislabeled Reading, and session 32 (her third onboarding plus the real Classroom Management start) is labelled "Maths" despite zero maths content that session.
+
+Recall cliff, confirmed: onboarding-field capture degrades sharply across her three onboarding passes. The May onboarding captured all four fields asked (gender, grade, class size, materials). The June onboarding captured only 1 of 5 (learner_level; gender, grade, class_size and materials were all answered in the transcript but produced no event). The August onboarding captured 0 of 5, despite the full five-question sequence playing out with clean answers. The same session (12 August) also shows two further Solve-a-Challenge deliveries and one Classroom Toolkit energizer with no `challenge_delivered`/`energizer_delivered` event, even though both event types fire correctly for her earlier deliveries in May and June — detection quality collapses within this session even as the one course_start event still fires. `completed_quiz` is correctly FALSE throughout; no quiz ever appears in the transcript. `contacts_data.csv` is badly stale — it stops at session 7 (13 September 2025, 22 messages), predating all three course starts, both re-onboardings, and 29 of her 36 sessions; her cluster label ("Occasional users") and all course/completion summary fields are computed from a sliver of her actual history. No spurious event was found in any category.
+
+One unanswered thread: on 27 August she sent three messages in a row, including a pasted multiple-choice question, with zero bot reply. Checked population-wide before considering this a bug: 72 of 6,211 Nigeria contacts (1.2%) end their message history on an unanswered incoming message, so this is a known low-frequency pattern rather than something specific to this contact — not raised to Bianca.
+
+## Assumptions
+
+- Treated the three onboarding replays (May, June, August) as bot-side re-onboarding logic rather than user-initiated, except the explicit `/Reset` she sent at the start of the August session.
+- Read her free-text answer "Different levels" / "Level of understanding" in the August onboarding as an off-menu answer to Q5, which is the likely reason it produced no `learner_level_reported` event that session (unlike May, where she answered with a listed option).
+
+## Bug flag / safeguarding
+
+**Bianca bug flag:** none. The recall cliff is a detection-side capture failure, not a bot malfunction — the bot delivered correct, coherent content throughout, including through two mid-flow restarts. The 27 August unanswered thread is a rare, population-wide pattern (1.2% of contacts), not evidence of a broken flow specific to her.
+
+**Safeguarding flag:** none. Content stayed pedagogical throughout (orphans in class, large-class management, stubborn-child behaviour) with no disclosure of harm to her, a student, or anyone else.

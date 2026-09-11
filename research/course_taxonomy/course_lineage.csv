@@ -1,0 +1,6 @@
+lineage_id,current_name,notes
+reading,Building Strong Readers,"Codebook's ""Reading"" flags and Bianca's current course are the same lineage, restructured."
+maths,Math for Every Learner,Codebook already annotates this as pre-restructure.
+classroom_sel,Classroom Management / Healing Classrooms,"Codebook's ""classroom_mod*"" flags actually detect this course; the column name is a legacy misnomer, not a separate course."
+wellbeing,Teacher Wellbeing,"No tracking columns exist for the current version. A possible earlier, distinct wellbeing course is referenced once in llm_classification_phase0.md ('a different wellbeing course') — open question, not confirmed as part of this lineage."
+active_inclusive,Active & Inclusive Learning,No legacy precedent found anywhere in the codebook or data. Appears new.

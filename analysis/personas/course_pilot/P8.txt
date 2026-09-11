@@ -1,0 +1,46 @@
+# Story P8
+
+**Who:** Female primary teacher, Nigeria (Scale-up group). Grade level given as Primary 4, class of 50, instructional materials described as very limited — a board and her voice only. Reported that many of her students need extra help. No stated challenge was ever captured; the bot never reached that question with her.
+**Span:** 18 May to 9 July 2026, 53 days. Eleven sessions, 74 messages — 20 from her, 54 from the bot. Only four sessions contain any message from her; the other seven are unanswered bot outreach. Cluster label on file: occasional user.
+
+## What happened
+
+She opened the conversation herself with a greeting on the morning of 18 May and moved through setup without friction. She confirmed she was ready, accepted the AI and privacy notice, and answered all five profile questions in about five minutes, using numbers where the bot offered numbered lists and words where it did not. Asked what she needed, she chose to learn a skill. The bot then sent five messages in two seconds: a header and four course descriptions, ending with an instruction to reply with her choice. She sent nothing further that day. The four-message burst is where her first session stops.
+
+She returned the next morning and named the teacher wellbeing course. The bot confirmed it, introduced Module 1 on stress and wellbeing, and she agreed to start. From that point her replies shrank. The bot asked what bodily signals told her she was becoming stressed; she replied with a single acknowledgement token. The bot explicitly accepted this, said even a brief reply showed she was thinking, and moved to the next strategy. It then asked when a one-minute reset would help most in her day. Forty minutes later she thanked it. The bot again accepted the non-answer, moved on to sorting stressors into those inside and outside her control, and asked which stressor was draining her most. She never replied. That is the last content she received from the course.
+
+Ten days of silence followed. On 29 May the bot sent an update notice offering three routes. Seven hours later she replied with the digit one. The bot did not route her to a course. It restarted onboarding from the beginning — the same welcome, the same readiness question, the same AI and privacy disclosures she had already accepted eleven days earlier. She accepted again. The bot delivered the consent block and then stopped, without the prompt that had previously told her to type a confirmation. The session ended there with no menu and no course.
+
+Four further outreach messages went out over June — a toolkit prompt, a challenge prompt, a repeat of the update notice, a menu of three classroom problems — and none drew a reply. On 29 June she wrote in unprompted with a short, misspelled question about assigning nursery. The bot answered that she had not used a valid option and restarted onboarding for a third time: disclosures, consent, and the profile questions. She complied — confirmed, said she was ready, gave her gender again — and the bot asked for her grade level. She did not answer, and her question was never addressed. Two more outreach messages, on 2 and 9 July, went unanswered. Both are marked sent rather than delivered, which the four earlier outreach messages were not.
+
+## What the event record says
+
+The event record holds six events, all from her first two sessions: five onboarding facts from 18 May and one course start, wellbeing, on 19 May. The course start is correct and matches the conversation exactly.
+
+Three disagreements matter. First, the contact-level summary records zero courses selected, zero module sessions, zero onboarding sessions and zero per cent substantive sessions, for a teacher who visibly selected a course and worked through part of Module 1. Every session is typed as general engagement or unanswered bot outreach. Second, the re-onboarding attempts on 29 May and 29 June produced no events at all, including a gender answer on 29 June identical in form to the one that was detected on 18 May. Third, seven sessions containing no incoming message are flagged as sessions in which she asked a question, and most carry a course attribution of Classroom that appears nowhere in their text. Session 1 is also attributed to Reading, which is consistent with the bot's own error: the teacher wellbeing course was advertised using the reading course's description, about children's reading growth. That is a content fault in the bot, not only in detection.
+
+## What is ambiguous
+
+Why she stopped replying inside Module 1 is genuinely unclear. Her two replies were courteous but did not answer the reflective questions, which fits either of two readings: she was reading the content and treating the questions as rhetorical, or she was disengaging and the tokens were politeness. The record cannot separate these.
+
+The 29 May and 29 June restarts are ambiguous in effect rather than in fact. She complied both times, so the record does not show irritation. Whether the loops caused the later silences, or whether her availability simply ran out, cannot be told from the log. Airtime, network, phone sharing and the school calendar are all invisible here.
+
+The 29 June question is ambiguous in content. "Assign nursery" could mean assigning pupils to a nursery class, being assigned to teach one, or something about assignments set for nursery children. She never had the chance to clarify.
+
+Whether the July messages reached her handset at all is unresolved: the delivery status changes for the final two.
+
+## What an interviewer should ask
+
+What did she expect after choosing the wellbeing course, and did the reflection questions read to her as questions she was meant to answer, or as prompts to think about?
+
+What happened on 29 June — what was she trying to ask, and what did she make of being told her question was not a valid option and being asked to consent all over again?
+
+Did she notice that the wellbeing course was described in terms of children's reading, and did that affect what she thought she was signing up for?
+
+Between mid-June and July, was she receiving the bot's messages at all, and was silence a decision, a phone or airtime constraint, or something in the school term?
+
+## Doesn't fit
+
+Her pattern does not match either abandonment or steady use. She never stopped initiating: she came back unprompted on 29 May, and again on 29 June with a real question of her own, six weeks after her last course content. On both occasions the bot returned her to the start of onboarding rather than to where she had been. This is not a teacher who lost interest in a course; it is a teacher whose three attempts to re-enter were each met with the front door. Whether the third attempt would have gone anywhere is unknowable, because she was asked her gender instead.
+
+**Safeguarding flag:** none

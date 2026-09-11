@@ -1,0 +1,24 @@
+# Story P25
+
+**Who:** Female Primary 4 teacher in Nigeria, Pilot group, class aged 8–9, textbook only, main stated challenge "ineffective teaching and learning materials", priority outcome participation.
+
+**Span:** 4 September 2025 to 1 September 2026, 39 sessions, 308 messages (129 hers, 179 the bot's). Seven sessions are unanswered bot outreach. Clustering labels her a power user. Sampled for module_completion (module_complete / deep_dive_complete events present).
+
+## What happened
+
+She onboarded fully in seven minutes, chose the Maths course, and worked cleanly through Module 1's four domains plus a four-question quiz, getting one question wrong on the first attempt and correcting it. She moved straight into Module 2 (growth mindset) and completed Strategy 1. Between Strategies 2 and 3 the bot replayed the consent screens twice more, then — instead of continuing to Strategy 3 — reran full onboarding and restarted Module 1 from Domain 1. From that point the conversation loosened: she never returned to a scripted Module 2/3 sequence, and the rest of the record (nine more months) is almost entirely ad hoc content questions — teaching methods, terminology ("what is right", "what is monitor", "what is planting"), curriculum topics (fractions, Roman numerals, crops, SBMC), and general-knowledge asides (Nigeria's coat of arms, a theological question she was gently redirected away from). She twice re-entered the course menu: once retyping "Course Selection" in November, which produced no course action, and once asking to jump straight to "module 4", which took her into Classroom Management Module 4 (Healing Classroom) — a course she had never previously selected. She engaged with that module's opening concept, then drifted back to Q&A and asked for "course 3" (Reading), which the bot acknowledged loading but never delivered. After 27 February 2026 she went silent for almost six months, returned briefly on 27 August with a Hausa phrase, was served onboarding a third time, and the record ends on 1 September with a blank incoming message and no reply to "Ready to begin?".
+
+## 🧩 Event schema
+
+The three cross-checks disagree sharply with the transcript. First, `event_schema.csv` contains exactly 12 rows for this contact, and every one of them falls in session 1 (4 September 2025): the onboarding answers, the Maths `course_start`, two `quiz_interaction`/`quiz_question_feedback` pairs (of the four quiz questions actually answered, only two were logged — questions 2 and 4 are missing), and one `module_complete`. Nothing is logged for Module 2's start, the Strategy 1 completion, the accidental Module 1 restart, the Classroom Management Module 4 entry in November, or any of the roughly 150 substantive messages exchanged over the following eleven months. This is a recall cliff, and a more extreme one than the precedent: logging does not merely go quiet mid-conversation, it stops within the first hour of a year-long, continuously active record. Second, and unusually, the legacy fields in `contacts_data.csv` are more complete than the event schema here: `maths_mod1_start` = 2 and `maths_mod2_start` = 1 correctly reflect the module 1 restart and the module 2 entry, and `classroom_mod4_start` = 1 correctly captures the November Module 4 visit — none of which event_schema recorded at all. But the legacy fields have their own errors: `select_classroom_mgmt` is 0 despite her typing "Classroom" and being routed into a classroom module, and `reading_mod*_start` are all correctly 0 even though `session_data.csv` labels five separate sessions with `which_course` = Reading or `subtype` = Reading — she never engaged reading content once. `session_data.csv` also mislabels the November Module 4 session itself: `subtype` = Reading, `which_course` = Maths, module_number = 4, when the actual content was Classroom Management. Third, on the two specific patterns: the recall cliff is confirmed as above, sharply. No spurious event stood out — the 12 logged events all correspond to real, verifiable exchanges; the gap is one of omission, not fabrication.
+
+## Assumptions
+
+- Read "Me ake nufi da suna" (27 August 2026) as a Hausa vocabulary/terminology question consistent with her established "what is X" pattern, not a name-sharing incident.
+- Treated the blank final incoming message (1 September 2026) as a delivery artefact or interrupted session rather than a substantive turn, since the transcript ends there with no bot reply logged.
+
+## Bug flags
+
+Bianca: none filed. The Module 1 restart losing her place in Module 2 looks bot-side, but repeated consent-screen replays are a population-wide pattern (90 of 2,815 Nigeria contacts with a consent message show more than two replays; this contact had three, within the normal range), so a state-reset issue of this kind is very likely already known rather than novel to this contact — not raised as a fresh, isolated defect.
+
+**Safeguarding flag:** none

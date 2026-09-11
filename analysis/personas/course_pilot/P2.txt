@@ -1,0 +1,55 @@
+# Story P2
+
+**Who:** Male primary teacher in north-east Nigeria, Scale-up group. Self-reported profile: Primary 6, 45 students, very limited materials (board and voice only), many students needing extra help. Later in the record he asks twice about teaching Primary 4 with 80 students, so the registered profile is probably one class among several he teaches. Students speak Hausa and are learning to read in English; he has a few textbooks. He gave the same five setup answers twice, 29 days apart, so the profile is at least internally consistent.
+
+**Span:** 22 May to 29 August 2026, 99 days. 20 sessions, 251 messages (112 from him, 139 from the bot). Three sessions were bot-initiated broadcasts. His own messages average 7 characters; the bot's average 199.
+
+## What happened
+
+He opened with a greeting on the morning of 22 May and moved through consent and the five setup questions without a stumble, answering by number where numbers were offered. At the course menu he typed a single word naming classroom management. The bot confirmed the choice and offered Module 1. Twenty minutes later he asked to pick another course instead, was shown the remaining three, chose teacher wellbeing and confirmed he wanted to start. The bot wrote a paragraph introducing the wellbeing course and its first module, then in its very next message announced Module 1 of classroom management and began teaching it. He did not object. Everything that followed was classroom management content.
+
+The module itself went well by any surface measure. Over three sessions that same day he answered every reflection prompt with substance rather than a single word: he named group work as his least predictable period, chose group discussion as the routine most needing modelling, and proposed rotating group leaders, including struggling students, as his way of staying calm under pressure. He declined one offered tip. He asked for a recap unprompted, chose to continue to the calm-responses section rather than skip to the quiz, then asked for the quiz himself. He answered all three quiz questions, the last two in full sentences. The bot said it would check his answers. It then stopped.
+
+The results never came that day. On 9 May-plus-eighteen days, 9 June, he sent a two-letter greeting and the bot restarted onboarding from the beginning, as if he were new. He left it for eleven days. On 20 June he replied and worked through the entire consent sequence and all five setup questions a second time, giving identical answers. At the end of that setup the bot abruptly treated his last setup answer as an incomplete quiz answer, asked twice whether he wanted his results, and then delivered the scores from the quiz he had taken 29 days earlier. He passed. In the same session he opened Module 2, answered two prompts, then left it and used the challenge tool for behaviour, saved the tip, set a reminder, and ran a movement energiser.
+
+From July the shape of use changed. He stopped progressing through modules and started arriving with his own teaching problems: how to run a Primary 6 debate on peace in society, and then a printable outline and scoring guide for it; a science lesson on germination for Primary 4 and a no-cost experiment to go with it; a reading lesson for Primary 6; how to teach vowel and consonant sounds to 80 Primary 4 pupils; slow writers in Primary 6. On 6 July he entered the maths course, was asked to type a specific word, replied with a different affirmative twice, then abandoned maths, entered the reading course, answered its three profiling questions, and immediately asked what a syllable is. He tested the bot with a long word, then with two Hausa words.
+
+From mid-August the record narrows to single-word English vocabulary lookups: a misspelling he was reaching for, a formal verb and its synonyms, mentoring versus monitoring, and finally a business term. On 27 August he asked twice for the history of a named local primary school and received no reply at all. The last exchange is 29 August. Nothing marks it as an ending.
+
+## What the event record says
+
+The structured data disagrees with the conversation in several places, some of them consequential.
+
+The legacy course flags in `contacts_data.csv` record `classroom_mod1_start = 0` and `classroom_modules = 0`. He completed classroom management Module 1, passed its quiz, and started Module 2. `select_course` and `select_classroom_mgmt` are both 0 despite four separate course selections. Only maths and reading Module 1 register.
+
+`event_schema.csv` records `grade_level_reported` with a missing value, detected by R prefilter, although he answered the grade question with a single digit twice. Class size, gender, materials and learner level all resolved correctly by LLM at 0.90–0.98 confidence. The schema logs two `course_start` events 22 minutes apart on day one, classroom then wellbeing. The wellbeing one is defensible as a literal reading of the bot's confirmation, but no wellbeing content ever followed, so it will inflate wellbeing starts. It logs no `course_start` for classroom management on 20 June, when he re-selected it and opened Module 2. `module_complete = 1` is timestamped at 11:49, ten minutes after the results message that actually announced the pass.
+
+Session typing is the weakest layer. Session 1 — onboarding plus classroom management Module 1 — is typed `Module progression` with subtype and course `Reading`. Session 7, the re-onboarding plus classroom Module 2, is also tagged `Reading`. The four August vocabulary lookups are tagged variously Classroom, Maths and Reading. `which_course` appears to be carrying a default rather than a detection. Session 4 is a one-message bot broadcast he never answered, and it is flagged `asked_question = TRUE`, which is impossible. `n_question_sessions = 0` for a teacher whose second half is almost entirely questions. `pct_sessions_with_reminder = 0` and `n_bot_outreach_sessions = 2`, though three sessions start with an unprompted bot message. He is clustered as a Power user.
+
+## What is ambiguous
+
+The wellbeing-to-classroom switch on day one is genuinely open. He may have accepted the correction silently as what he wanted all along, or not noticed which course he was in, or noticed and not had the words to object. The record cannot distinguish these.
+
+The eleven-day gap between the bot's June re-onboarding prompt and his reply is unreadable. Airtime, term timetable, phone sharing and disengagement all fit equally.
+
+The August vocabulary questions could be lesson preparation, personal English study, or curiosity. He asked about a formal verb and a business term neither of which appears in his stated teaching. Which it is changes the product implication completely and cannot be settled here.
+
+Whether the record has ended is unclear. His longest previous gap was 29 days; the record stops 5 days after his last message, so the file may simply have closed mid-stream.
+
+Two unanswered questions — the phonics one on 8 July and the school-history one on 27 August — may be bot failures or may be messages he sent and superseded. In the July case he retyped the question in a different route two minutes later and got a full answer, which is consistent with him working around a silence.
+
+## What an interviewer should ask
+
+How many classes does he teach, and which one was he thinking of when he registered? The record holds two incompatible class profiles.
+
+What happened between 22 May and 20 June? He finished a quiz, got no result, and came back to a bot that had forgotten him. Did he notice, and did it cost him anything?
+
+What was he doing with the August word lookups — preparing lessons, studying, or something else? And did he ever expect the bot to answer a local question like a school's history?
+
+Why did he stop taking modules after June while continuing to use the bot weekly? He never says, and the log cannot.
+
+## Doesn't fit
+
+His engagement did not decay; it changed genre. He moved from structured course-taking to on-demand lesson planning to single-word dictionary queries, each phase replacing the last, across 99 days without a break longer than 29 days. That is neither the drop-off nor the steady-progression shape. A user who stays and repurposes the tool downward in effort is not a category the current session typology has a name for.
+
+**Safeguarding flag:** none.

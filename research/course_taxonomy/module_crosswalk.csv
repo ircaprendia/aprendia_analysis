@@ -1,0 +1,20 @@
+version_id,module_number,source_column,active_from,active_to,status,quiet_cause,notes
+reading_v1_legacy,1,reading_mod1_start,2025-08-20,2026-06-28,active,still-active,Still firing at the end of the data window.
+reading_v1_legacy,2,reading_mod2_start,2025-08-20,~2026-02,retired,retired,No trace of module-2 content in message text after this point.
+reading_v1_legacy,3,reading_mod3_start,2025-08-20,~2026-02,retired,retired,No trace of module-3 content in message text after this point.
+reading_v1_legacy,4,reading_mod4_start,2025-08-20,~2026-02,retired,retired,No trace of module-4 content in message text after this point.
+reading_v1_legacy,5,reading_mod5_start,2025-09-08,2025-09-08,buggy,filter-drift-suspected,"functions/message_processing.R lines 137-143: the regex requires the literal word ""Reading"" to co-occur with module-5 content, an extra AND-condition mod1-4 don't have. Module-5 content likely still sent; the detector just rarely matches."
+maths_v1_legacy,1,maths_mod1_start,2025-08-20,2026-06-17,active,still-active,Still firing near the end of the data window.
+maths_v1_legacy,2,maths_mod2_start,2025-08-20,~2026-03,retired,retired,No trace of module-2 content in message text after this point.
+maths_v1_legacy,3,maths_mod3_start,2025-08-20,~2026-03,retired,retired,No trace of module-3 content in message text after this point.
+maths_v1_legacy,4,maths_mod4_start,2025-08-20,~2026-04,retired,retired,No trace of module-4 content in message text after this point.
+maths_v1_legacy,5,maths_mod5_start,2025-09-02,2025-11-15,buggy,filter-drift-suspected,"functions/message_processing.R lines 175-182: same asymmetric regex bug as reading_mod5_start - requires the literal word ""Math"" to co-occur with module-5 content, an extra AND-condition mod1-4 don't have."
+classroom_sel_v1_legacy,1,classroom_mod1_start,2025-08-20,2026-04-30,active,still-active,Still firing well into the data window; no unexplained gap identified.
+classroom_sel_v1_legacy,2,classroom_mod2_start,2025-08-20,~2026-04,retired,retired,No trace of module-2 content in message text after this point.
+classroom_sel_v1_legacy,3,classroom_mod3_start,2025-08-20,~2026-04,retired,retired,No trace of module-3 content in message text after this point.
+classroom_sel_v1_legacy,4,classroom_mod4_start,2025-08-20,~2026-04,retired,retired,No trace of module-4 content in message text after this point.
+reading_v2_current,,,,,untracked,n/a,No source column exists for any module of this version. Module-level detail (which of the 7 modules/deep-dives) not yet broken out - would need new event columns designed from scratch.
+maths_v2_current,,,,,untracked,n/a,No source column exists for any module of this version. Module-level detail (which of the 7 modules/deep-dives) not yet broken out - would need new event columns designed from scratch.
+classroom_sel_v2_current,,,,,untracked,n/a,No source column exists for any module of this version. Module-level detail (which of the 4 modules/deep-dives) not yet broken out - would need new event columns designed from scratch.
+wellbeing_v1_current,,,,,untracked,n/a,No source column exists at all. Completion signal would be PDF/plan submission, not a quiz - needs a structurally different event type than the other lineages.
+active_inclusive_v1_current,,,,,untracked,n/a,No source column exists at all. Module-level detail (which of the 6 modules/deep-dives) not yet broken out.

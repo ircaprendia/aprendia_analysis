@@ -1,0 +1,61 @@
+# Story P10
+
+**Who:** Male primary teacher in Nigeria, pilot group. Answered the onboarding questions three separate times, and the answers moved between rounds: students aged 9–15, then 9–10, then 10; Primary 5–6, then Primary 6, then 5th Grade. Named his main classroom challenge as classroom management in September, lateness to school in October, and language barriers in January. Materials: chalkboard and textbooks. Priority outcome for his students: handwriting.
+
+**Span:** 4 September 2025 to 11 July 2026, just over ten months. 196 messages in the message table (87 from him, 109 from the bot), split by the pipeline into 21 sessions. Real activity is concentrated in five weeks: 4 September to 9 October 2025. Two long silences follow — three months, then six.
+
+## What happened
+
+He opened by typing a single word that is not an English greeting, and the bot replied with its standard welcome. He accepted, agreed to the privacy notice, and started the six onboarding questions. That first sitting took 36 minutes for four answered questions, and it was slow because the bot rejected his formats. He gave an age range and was told to reply with an age or range in years. He gave a grade range and was told to give one grade or a range. He gave a material and was told to list materials. Each rejection cost him a turn. He did not abandon; he re-typed. The bot then dropped the grade question and moved on without an answer, so his grade level was never captured in that round.
+
+Two days later he finished onboarding, was offered the choice between a course and open-ended help, and picked the course path. He chose Classroom Management and worked through Module 1 in a single 40-minute sitting — the densest stretch in the whole record, 54 messages. He answered every reflection prompt, though his answers are short and often only loosely connected to the question asked. Asked why routines help students, he answered about students understanding who they are. The bot marked each answer as showing understanding, corrected it, and moved on. He took the three-question quiz, got no answer squarely right, and was told he had completed Module 1 and unlocked Module 2.
+
+Module 2 went less well. Over the following four days he answered in short bursts, one or two turns at a time, at 06:00, at 17:00, at 09:00. Twice the bot lost its place: once it announced it was returning to onboarding and re-asked the grade question mid-module, then reverted to the module in the next turn. He reached Strategy 4 of Module 2 on 9 September and stopped mid-question.
+
+He restarted onboarding from scratch on 14 September and answered its questions one per session across the next fortnight, sometimes a single reply every three days. On 2 October he reached the menu, chose Reading, and one turn into Reading Module 1 typed the Classroom option instead. The bot moved him to Classroom Management Module 1 — the module he had already completed — and he began Strategy 1 again. He stalled at the same reflection prompt as before, twice answering with the word images and then with images and bullying.
+
+The last substantive exchange is 9 October: a goal-setting conversation about handwriting, in which the bot proposed copying words from textbooks and asked when he would start. He never answered. He typed a greeting on 19 January 2026, re-onboarded for a third time, reached course selection on 20 January and did not choose. On 11 July 2026 he typed a greeting, received a new-version welcome, and did not reply. The record ends there.
+
+## What the event record says
+
+Three disagreements, all detection faults rather than reading faults.
+
+First, `session_data` labels session 3 subtype and `which_course` as Reading. Session 3 is unambiguously Classroom Management Module 1 from start to finish. The event table gets this right (`course_start` = classroom_sel), so the session-level course field and the event tier contradict each other on the same session.
+
+Second, session 13 contains two course starts twenty minutes apart — Reading, then Classroom. The event table records only the Reading one. The Classroom re-entry, which is the more consequential event because it put him back through content he had already completed, is missing.
+
+Third, `grade_level_reported` and `main_challenge_reported` are both attributed to the same source message, and the grade value is NA. The message in question is his classroom-management answer. The grade event is a false positive on a message that contains no grade.
+
+Separately, `contacts_data` reports 191 messages and 20 sessions against 196 and 21 in the message table. The difference is exactly session 21 (July 2026), so the contact-level file appears to predate the last session.
+
+He is assigned to the Power users cluster. The volume supports that; the content does not obviously. Roughly half his messages sit inside onboarding, and he completed one module in ten months.
+
+Two bot-side faults are visible in the text and not in any structured field. The bot promised six strategies in Module 1 and delivered five, labelling them 1/5 through 5/5 with one stray 4/4; in October the same module announced 1/6. And one bot message contains two words of Vietnamese in an otherwise English sentence.
+
+## What is ambiguous
+
+Whether he abandoned or was cut off is genuinely undecidable here. The one-reply-per-session pattern from 14 September to 2 October is equally consistent with intermittent airtime or data, with a phone shared between people, and with low but persistent interest. The message timestamps cannot separate these.
+
+Whether he understood the content is also open. His reflection answers are short and frequently off-topic relative to the prompt, and every quiz answer was wrong. That is consistent with a language barrier — he later names language barriers as his main challenge — with typing on a small keyboard, with treating the prompts as a formality to get past, or with genuine non-comprehension. The bot praised all of it, so the record contains no independent check.
+
+Whether he chose Reading on 2 October is unclear. He selected it, then typed Classroom one turn later. He may have mis-tapped, may have changed his mind, or may not have registered that Reading had already begun.
+
+One incoming message on 4 October is verbatim a facilitator-style prompt about which course to try before the next session in a month. It arrives on his line as a message from him. Either he forwarded or pasted text from an in-person training, or the direction field is wrong on that message.
+
+## What an interviewer should ask
+
+What happened between 9 October and 19 January, and again after 20 January — was this a decision, a phone or airtime problem, or the school calendar?
+
+When the bot rejected his answer format three times in the first sitting, what did he think he had done wrong?
+
+Does he know he completed a module? Does he know he repeated it? The record shows him re-entering Classroom Module 1 on 2 October with no sign of recognition.
+
+What language does he think in and teach in, and did answering the reflection prompts in English cost him effort?
+
+Where did the 4 October message about choosing a course before the next session come from?
+
+## Doesn't fit
+
+Three full onboarding cycles for one person is not a pattern I can name. Each time he re-answered the same six questions and gave partly different answers, and the bot never signalled that it already had them. His stated main challenge changed on each pass, which means the personalisation input the system holds for him depends entirely on which pass you read.
+
+**Safeguarding flag:** none. He twice raised bullying as a general classroom concern in the abstract, with no disclosure about any individual and no indication of risk to a specific child or adult.

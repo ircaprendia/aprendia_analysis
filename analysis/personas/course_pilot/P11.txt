@@ -1,0 +1,66 @@
+# Story P11
+
+**Who:** Nigerian teacher, pilot group, Hausa-speaking, textbooks the only named material. The record holds two mutually inconsistent classroom profiles from the same account, given a fortnight apart: first, students aged 6–12 at grade 5, main challenge students arriving late, priority outcome participation; second, students aged 12 and above at "Level O", main challenge classroom noise, priority outcome spoken English. A third figure appears mid-history when the user describes learners of 13–16. Class size is never stated. Gender is recorded inconsistently and is discussed under "What is ambiguous".
+
+**Span:** 3 September 2025 to 22 April 2026 — 7.5 months, 49 sessions, 518 messages (212 from the user, 306 from the bot). Activity is front-loaded: 198 messages in week one, then a long tail of short sessions.
+
+## What happened
+
+The opening was slow but complete. Over three sessions on the first afternoon the user worked through the six onboarding questions, taking two to twenty minutes per answer, and finished the profile. Offered the choice between a course and an open question, they chose the open question and asked how to draw students' attention. The next day they asked a follow-up, then typed the menu keyword, saw the three-course list, and selected Classroom Management. They stopped at the module introduction without starting it.
+
+Two days later they returned, worked through Strategy 1 and Strategy 2 of Classroom Management with substantive reflections, then asked mid-module for a definition of a noun in English. The bot answered, and then offered to show more strategies "or try another course". The user said yes, was returned to the course menu, and selected Building Strong Readers. Classroom Management was abandoned at that point after two of five strategies. The bot's own prompt, not a user request, produced the switch.
+
+Reading went well. They completed Module 1 with a correct quiz answer, then Module 2 across two sessions, unlocking Module 3. They never opened Module 3. Instead, immediately after the Module 2 quiz they asked how to teach grammar, and the bot built an unscripted thread — grammar for teens, a modal-verbs lesson plan, and an improvised three-question quiz on modal verbs.
+
+From mid-September the pattern changes and does not change back. The user re-ran onboarding from the start on 18 September, giving different answers, and never selected a course from the resulting menu. After that, every substantive session is open question-answering, and the subjects drift well outside teacher training: formal letter formats, a personal letter to an education official concerning bereavement leave, Nigerian history questions about governors-general, the national anthem, ministers' states of origin, and the square root of 144. A long run of sessions from 21 November to 11 February is a single continuous debate-preparation thread — education versus wealth, public versus private schools, school uniforms — sustained almost entirely by the bot asking "would you like…?" and the user pressing a yes button.
+
+The last substantive session, 15 February, is the strongest in the record. The user broke the debate thread to state a real problem — a noisy, overcrowded class — and the exchange produced a visual routine chart, a class rules poster, and a classroom chant with gestures translated into Hausa. Thirty-seven messages.
+
+Two short sessions follow. On 22 April a yes-reply lands them in Classroom Management Strategy 1 for the fifth time. The bot asks three times for a greeting routine, receives "continue", a vague answer, and "yes", and asks again. The record ends inside that loop with no closure and no further contact.
+
+## What the event record says
+
+The structured data disagrees with the conversation repeatedly, and the disagreements are one-directional: the pipeline stops seeing this user in September.
+
+`event_schema.csv` holds 16 events, all between 3 and 10 September. Nothing is logged after session 8, despite the Classroom Management Module 1 introduction being delivered five times (sessions 4, 13, 15, 22, 48) and Reading Module 1 being restarted in session 23. No `course_start` is recorded for any of these. The contact-level module counters do capture them (classroom_mod1_start = 5, reading_mod1_start = 2), so the underlying signal exists and the event tier is not reading it.
+
+Specific faults:
+
+- `gender_reported` = male at confidence 0.99, taken from the first onboarding answer. The user answered "Female" ninety minutes later in the next session, and `contacts_data` carries female = 1. The detector took the first token and the contradiction is invisible downstream.
+- `grade_level_reported` fires with a null value although the user answered "5".
+- `session_data` marks `course_selected` TRUE only for session 12, where the user reached the course menu and selected nothing. The two sessions where a course was actually selected (4 and 5) are marked FALSE.
+- Sessions 13 and 15 are two-message sessions containing only a greeting and the Classroom Management module intro. Both are labelled `which_course` = Maths with `completed_quiz` = TRUE. Neither is true.
+- Session 47, the 37-message Hausa classroom-management session, is typed as "Technical support" with `which_course` = Reading. Session 48, two messages over fourteen seconds, is typed as engagement "Deep" with `completed_quiz` = TRUE.
+- The quiz events in session 8 attach to a grammar quiz the model improvised, not to any course quiz. `ever_completed_quiz` is therefore true for the wrong reason as well as the right one.
+
+One message-level finding sits outside the event schema and may matter more than any of the above. From 15 October 2025 onward, 79 of 84 incoming messages (94%) carry status "Service Error" with a backend script error on the inbound handler. Zero of the 128 incoming messages before that date do. The date coincides with the onset of the bot's non-sequitur replies: greetings answered with "please select one of the courses above" when no list was on screen, and one session where three messages sent in quick succession produced three unrelated replies at once, including a Classroom Management intro and a Reading module menu simultaneously.
+
+The clustering labels this contact a power user. On volume that is defensible. On course progress it is two modules in 7.5 months.
+
+## What is ambiguous
+
+**Whether this is one person.** Gender is answered male, then female, then male again on re-onboarding. Student ages are given as 6–12, then 12 and above, then 13–16. One request concerns a bereavement in the first person as a wife; another asks the bot to answer as though the user were a school sergeant, which reads as a hypothetical but is not clearly one. In November a message arrives reporting a monthly check-in under a personal name, and the bot addresses that name. A shared handset, a supervisor logging on behalf of staff, and one person with a varied role all fit. Nothing in the record distinguishes them.
+
+**Whether the debate thread is teaching or personal.** Three months of work on structured argument, rebuttals, delivery, posture, and eye contact. It could be preparation for a school debate club, coaching for the user's own public speaking, or a habit sustained because the bot kept offering to continue. The user never says. The thread is almost entirely bot-initiated at each turn.
+
+**Whether the drift away from courses is choice or breakage.** The user did complete two modules with real reflections, so capability is not the constraint. But the bot switched them out of their first course unprompted, lost course state repeatedly from mid-October, and never once offered Reading Module 3 after unlocking it. Preference and a broken state machine both fit, and the service-error timing is suggestive without being decisive.
+
+**Whether "how do I approach the late comer" was understood.** In November the user asked something the bot read as a typo for letter teaching. The user accepted the phonics answer. But "coming to class late" was their original stated main challenge, and lateness is a topic they had raised twice before. The question may have been answered, misparsed, or quietly dropped.
+
+**Silence versus loss of access.** Eight bot reminders were sent; six went unanswered. The gaps (6 December to 9 January, 15 February to 8 April) align with school holidays but also with airtime, handset, or data constraints. The record cannot separate these.
+
+## What an interviewer should ask
+
+1. Who used this account? Was the phone shared with colleagues, and if so, how did they divide it — did more than one teacher answer the onboarding questions?
+2. What was the debate preparation for, and did any of it reach a classroom or a student?
+3. Did they know Reading Module 3 was available after they passed the Module 2 quiz? Did they ever intend to go back to Classroom Management, and what stopped them?
+4. From October the bot repeatedly answered off-topic or asked them to pick a course out of nowhere. Did they notice, what did they think was happening, and did it change how much they trusted the answers?
+5. The Hausa chart, poster and chant from February — was any of it made, displayed, or used with students?
+
+## Doesn't fit
+
+The heaviest use of this product, by volume, went to things the product was not built for: colonial-era Nigerian history, formal letter templates including a personal one, and three months of competitive debate coaching. The two moments that most resemble the intended use — the Reading modules in week one, and the Hausa classroom-materials session in February — sit at opposite ends of a 5.5-month gap filled with something else entirely. Categorising this teacher by course progression would miss almost everything they did.
+
+Separately, the account keeps returning to Classroom Management Module 1 and never once gets past its introduction, across five attempts over seven months. That is not a drop-off curve. It is a loop.
+
+**Safeguarding flag:** none. For completeness, and requiring no referral: the user raised non-physical discipline of their own accord on four occasions, explicitly seeking alternatives to the cane, and the bot consistently declined to endorse physical punishment. No incident, disclosure, or named child appears anywhere in the record. One message contains a personal name and one contains a first-person reference to a bereavement; neither is reproduced here.

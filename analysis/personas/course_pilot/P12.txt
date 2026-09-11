@@ -1,0 +1,57 @@
+# Story P12
+
+**Who:** Female primary teacher in Nigeria, Pilot cohort. Students aged 9–10, described by her as "Level 2". Names her main difficulty as pupils who cannot speak English. Materials: cardboard paper plus other unspecified learning materials. Class size not in the record. Reports that student outcomes are strong for some pupils but not all.
+
+**Span:** 21 August 2025 to 14 February 2026, 178 days. Three sessions, 62 messages total. One substantial session of 52 messages lasting 40 minutes; one aborted session of 9 messages lasting just over two minutes; one unanswered bot message.
+
+## What happened
+
+She opened the conversation herself on day one of implementation with a one-word greeting. The bot replied with an image and its standard introduction, and she moved through the opening sequence without friction, confirming she was ready and acknowledging the AI disclosure and privacy notice. Six onboarding questions followed. She answered all six in her own words rather than picking from options, taking between thirty seconds and five minutes each. The longest pause came before the question about her main classroom challenge, which she answered by naming her pupils' English.
+
+The bot then offered a two-way choice: take a course, or ask for something specific. She replied with the phrase for course selection and was shown three courses—classroom management, reading, and maths—each with a one-line description. She chose classroom management. The bot opened Module 1 of that course, described six strategies on stability and confidence, and asked whether she was ready to begin.
+
+Here the sequence broke. She answered affirmatively but used a word the bot did not accept, and the bot replied with a correction telling her to say "Yes" or "Menu". She said "Menu". That returned her to the three-course list, and this time she chose reading. The record shows two course starts in the space of five minutes, the second reached through what looks like a rejected input rather than a change of mind—though a change of mind cannot be ruled out.
+
+The reading module went well by any behavioural measure. She worked through the module introduction, then Strategy 1 and Strategy 2, and her answers lengthened as she went. Asked which components of reading she already taught, she said all of them. Asked for an example, she described using singing and dancing. Asked what reading stage her pupils were at, she gave a differentiated answer naming alphabet, letter names and sounds, and word and sentence building as three distinct groups in her class. Asked for a group activity, she described her actual grouping practice: keeping the alphabet-stage children together and mixing in children from adjacent stages to level outcomes. These are the longest messages she sent in the whole record, and they contain specific classroom detail the bot did not prompt for.
+
+The bot praised the answer and asked whether she wanted suggested group activities for those stages. She did not reply. The session ends there, mid-strategy-two of five, with an open question from the bot.
+
+Nothing happened for 173 days. On 10 February 2026 she sent a greeting again. The bot did not recognise her: it delivered the same cold-start welcome and the same AI-and-privacy disclosure she had already accepted in August, with no reference to the reading module she had left open. She confirmed she was ready. The bot sent the consent block. She sent nothing further. Both of her incoming messages in that session carry a service-error status with a code about an execution time limit, as did her very first message in August.
+
+Four days later the bot sent an unprompted message asking if she was ready to pick up where she left off. There was no reply. That is the last entry.
+
+## What the event record says
+
+The structured data agrees on the outline and disagrees on several specifics.
+
+Agreements: the event table captures all six onboarding answers, gender and student ages by LLM, the remaining four by rule prefilter. Both course starts are captured, classroom first then reading, with version-pinned source IDs. The contact-level flags for classroom module 1 and reading module 1 are both set, and maths is correctly not.
+
+Disagreements. First, `grade_level_reported` fires with a null value even though she gave an answer. The detector found the turn but dropped the content. Second, `completed_quiz` is TRUE for session 1 at session level and `ever_completed_quiz` is 1 at contact level, but no quiz appears anywhere in the transcript. She never reached one—the module the bot said had a quiz was the classroom module she left, and she stopped the reading module at Strategy 2. No quiz event exists in the event table either, so the session-level flag and the event table contradict each other. Third, session 3 has `asked_question` set TRUE while containing exactly one outgoing bot message and no incoming message at all. Fourth, session 2 carries `which_course = Classroom` although no course is named or offered anywhere in that session. Fifth, session 1 is typed as "User onboarding" and the contact-level counts show zero module sessions, zero lesson sessions and zero question sessions; the module content in session 1 is invisible to those counters because onboarding won the session-type label.
+
+The first-week aggregates are internally consistent (52 messages, one session, one active day, course selected, no question asked) and the 173-day gap is correctly recorded as `days_until_second_session`. She is clustered as an occasional user.
+
+## What is ambiguous
+
+The 173-day silence has at least three readings the record cannot separate: she disengaged, she lost phone or airtime access, or the August-to-February window covers a school holiday and a term change. The record holds no calendar context.
+
+Her abandonment mid-Strategy-2 is similarly open. She stopped immediately after a bot message that asked whether she wanted more activity suggestions—a question, not a delivery—so she may have been finished for the day, may have been interrupted, or may have found the follow-up question redundant. Her three preceding answers were her longest and most detailed, which does not read as disengagement, but a single case cannot settle it.
+
+The February session is the sharpest ambiguity. Both of her messages carry a service error. Either the bot failed to process her input and the conversation died on the system side, or she read the consent block, saw that the bot had forgotten her entirely, and left. The record supports both. Notably the bot's outgoing messages were all marked read, so the failure did not stop delivery to her.
+
+Whether the switch from classroom management to reading was a choice or an artefact is also unresolved. The rejected "Ok" sits directly between the two, but she typed "Menu" deliberately and then picked a different course, which is what a person changing their mind would also do.
+
+## What an interviewer should ask
+
+What was happening between August and February—term dates, phone access, whether she thought about the bot at all in that time?
+
+When she said "Ok" and was told to say "Yes", what did she understand had gone wrong, and did that affect her choosing a different course a minute later?
+
+When she came back in February and the bot introduced itself from scratch and asked her to accept the privacy notice again, what did she make of that? Did she notice it had lost her reading progress?
+
+She described a three-tier grouping practice already running in her classroom. Did anything in the two reading strategies change what she does, or was she describing practice the bot had no part in?
+
+## Doesn't fit
+
+Her engagement quality and her engagement quantity point in opposite directions, which the cluster label cannot express. Behaviourally she is an occasional user with three sessions and one active day of substance. Textually she is one of the more articulate participants you could hope for: unprompted classroom specifics, differentiated assessment of her own pupils, an existing grouping strategy. A model that scores her on volume will file her as low-engagement. A reader of her actual words would not. Whatever ended this was not an absence of interest at the moment she stopped.
+
+**Safeguarding flag:** none

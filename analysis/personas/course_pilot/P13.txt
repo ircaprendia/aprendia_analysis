@@ -1,0 +1,67 @@
+# Story P13
+
+**Who:** Male secondary teacher in Nigeria, Scale-up group. Students aged 13–15, Grade 8 (he separately refers to a junior secondary class). Textbooks are the only learning material he reports having. He names lack of resources as his main classroom challenge, and, after two prompts, improving grades as the student outcome that matters most to him. No class size in the record.
+
+**Span:** 20 January 2026 to 15 March 2026. Three sessions, 47 messages (19 from him, 28 from the bot). Activity on exactly two calendar days, 54 days apart. Session one accounts for 38 of the 47 messages.
+
+## What happened
+
+He opened the conversation himself with a one-word greeting at 11:41 on a Monday morning. The bot's welcome arrived 62 minutes later. He confirmed he was ready 22 minutes after that; the bot's privacy and AI-disclosure notice followed 36 minutes later again; he acknowledged it 82 minutes after that. So the first four exchanges took three and a half hours, and the latency sat on both sides — two of the three long gaps are the bot's, not his. From 15:03 onwards the pace changes completely and every turn lands within 8 to 30 seconds, which is consistent with him having the phone in hand from that point and not before.
+
+The six onboarding questions ran cleanly for four turns: gender, student ages, grade level, main challenge, materials. The sixth question, on priority student outcome, did not. He replied with what reads as a menu-style option rather than an answer, the bot asked him to elaborate, he replied with a second menu-style phrase, and only on the bot's third attempt — an explicitly scaffolded prompt with worked examples — did he name a substantive outcome. Two turns were spent recovering one field.
+
+Offered the choice between learning a skill and asking for specific help, he chose the course route. The bot delivered the three-course menu across four consecutive messages, then a fifth asking him to reply with his choice. He replied with a single word naming the first-listed course, classroom management, and the bot accepted it. He confirmed readiness, received an image and the text of Strategy 1 of 5 on predictable routines, and was asked a reflection question about what greeting routine he could add.
+
+He did not answer it. Fourteen minutes later — the longest within-session gap by a factor of ten — he sent an unrelated request about how to teach pronouns to a junior secondary class. The bot handled this well: it named the collision, offered him the choice of finishing the module or switching, and he chose to switch. The bot then asked three scoping questions about lesson length, materials and focus.
+
+He never answered. That is the last thing in the record for 54 days.
+
+On 15 March a bot re-engagement message asked if he wanted to pick up where he left off. He said yes within four minutes. The bot confirmed his position at the start of Module 1 and asked whether to resume. His reply came two hours and eighteen minutes later — long enough that the pipeline cut it into a new session. He confirmed, and the bot re-served the same Module 1 introduction and the same Strategy 1 text and image he had already seen in January. It closed with the same reflection question about a greeting routine.
+
+He did not reply. The record ends there, on the identical unanswered prompt that ended the first attempt.
+
+## What the event record says
+
+The event schema and the session table disagree with the conversation in five places, three of them substantive.
+
+`which_course` for session one is recorded as Reading. He selected classroom management, and the event schema records `course_start` with value `classroom_sel` correctly. The session-level field is wrong. The likely mechanism is that the bot's course-menu text lists the reading course before he chose anything, so a text match fired on the offer rather than the choice.
+
+`completed_quiz` is TRUE for sessions one and three, and `ever_completed_quiz` is 1 at contact level. No quiz was served or taken anywhere in this record. Both flagged sessions contain the Module 1 introduction, whose standing text mentions that a reflection and quiz unlock Module 2. Message-level `has_quiz` is FALSE on every one of his 47 messages, so the session-level flag is not aggregating the message flag. This is a false positive of a kind that would inflate any quiz-completion rate built on this field.
+
+`asked_question` is FALSE for all three sessions, `select_question` is 0, and `n_question_sessions` and `n_lesson_sessions` are both 0. He asked a subject-content question and the bot routed him into a lesson-plan intake. The single most interesting thing he did is invisible in the structured data.
+
+The `priority_outcome_reported` event captured the menu-style deflection as the value rather than the answer he gave two turns later. The stored outcome is not an outcome.
+
+`select_classroom_mgmt` is 0 at both message and contact level, while `classroom_mod1_start` is 2 and the event schema logs the course start. The course-selection flags and the module-start counter disagree with each other.
+
+Two smaller notes. Session two is marked `started_with_reminder` TRUE while `n_bot_outreach_sessions` is 0. And all 16 of his incoming messages in session one carry a status of Service Error while the three later ones read as Received — a transport-layer artefact, not behaviour, but anyone filtering on status would drop his entire first day.
+
+## What is ambiguous
+
+Whether the two-turn failure on the priority-outcome question is confusion or interface. Both of his non-answers read like menu labels rather than free text. Either he was tapping options presented in a way not visible in this log, or he was typing what he thought were valid commands. The log stores text only, so I cannot tell whether buttons were on screen.
+
+Whether the 54-day gap is disengagement or interruption. He left mid-intake, having just been asked three questions, on a day when he had been responsive in seconds. Loss of airtime, loss of attention, term break, and simple abandonment all fit equally. Nothing in the record separates them.
+
+Whether the repetition on 15 March cost him anything. He saw the same strategy and the same image twice and stopped both times. Reading one: the repetition was a dead end and he disengaged on seeing it. Reading two: he had already disengaged from that content in January and the repeat is incidental. His two-hour delay before confirming resumption is weak evidence for neither.
+
+Whether he ever wanted the course. He arrived at classroom management by naming the first item on a three-item list, and the one thing he independently asked for was subject-content help. But he also chose the course branch over the ask-a-question branch when offered both, and he said yes to resuming twice. Both readings fit.
+
+## What an interviewer should ask
+
+What was he looking at on screen during onboarding — buttons, a list, or a blank reply box? The two deflected answers on the outcome question are the clearest usability signal in the record and I cannot interpret them without knowing this.
+
+What happened on 20 January after the bot asked him about lesson length and materials? He was answering in seconds and then stopped mid-task. Was it airtime, battery, the school day ending, or the questions themselves feeling like too much work for a lesson plan he needed sooner?
+
+Did he notice, on 15 March, that he was being shown the same strategy again — and did that matter to him?
+
+Which did he actually want, the course or the pronouns lesson? He picked the course branch when offered, then abandoned it for a subject question within one strategy, then said yes to resuming the course twice without ever completing a step of it.
+
+What does lack of resources mean in his classroom, in practice? He named it as his main challenge and nothing in the bot's response engaged with it.
+
+## Doesn't fit
+
+He is classified as an Occasional user, and by volume that is right, but the shape is unlike a light-usage pattern. He has one long, dense, high-attention session and then almost nothing. Both of his engaged episodes end at the identical point — a reflection prompt asking him to compose an answer about his own classroom — and in both cases he produced no text at all afterwards. He answered every closed or short-answer question in the record, and the only two open-ended composition prompts he received are the only two things he never responded to. One is a coincidence. Two is a pattern worth checking, though a single case cannot establish it.
+
+Separately, his average sent-message length is 4.3 characters against 111 received. He is a tapper, not a typist, in a product that asks him to write reflections.
+
+**Safeguarding flag:** none

@@ -1,0 +1,22 @@
+# Story P28
+
+**Who:** Male teacher in Nigeria, Scale-up group, teaching at least a nursery class (ages 3-4) and a Primary Two class. No materials or challenge details volunteered beyond the two classes named.
+**Span:** 21 January to 2 September 2026, 225 days. 4 sessions, 18 messages (8 his, 10 the bot's). One session is unanswered bot outreach. Clustered as "Occasional users."
+
+## What happened
+
+He opened cold with a content question — "How to teach nursery class" — never having gone through consent or setup. The bot treated it as a general query, asked for the students' ages, challenges, and materials; he gave the age range (3-4) and nothing else, then nine minutes later, without answering the follow-up, asked a second unrelated question about teaching Primary Two. The bot asked its standard triage questions again; he did not reply, and the session ended. Two months later a bot outreach ("Hi again, ready to pick up where you left off?") went unanswered. Seven weeks after that he replied "Yes, continue," was welcomed back and told he was "at the course selection step," and typed "Phonics" — not an available course. The bot said so but pivoted to general help, asked what specifically he wanted to teach, he said "Sounds and bleeding" (blending), and received a genuine, well-formed phonics/blending strategy plus a full activity plan when he confirmed he wanted one. He never engaged with a course menu, module, or quiz at any point. Nearly five months later, on 2 September, he asked an unrelated general-knowledge question — "Who is a traditional leader ship" — and the bot's only responses were a stock image and the full onboarding welcome/consent message; he never replied and the record ends there.
+
+## 🧩 Event schema
+
+Genuine non-engagement, confirmed. The event_schema is empty for this contact, and that matches the transcript: he never selected a course from the menu (`given_options` and `select_course` are 0 in every row), never opened a module, never took a quiz, and never completed onboarding (he arrived and left via unanswered ad hoc questions on both onboarding attempts, 21 Jan and 2 Sep). The two substantive exchanges — nursery/Primary Two questions and the phonics/blending help — are informal Q&A content delivered outside the course structure, not course_start, module_complete, or quiz_interaction material. There is nothing in this transcript that should have produced an event under the current schema; the zero-event record for this contact is accurate, not a detector gap.
+
+Legacy fields disagree on one point worth flagging. `which_course` is recorded as "Classroom" for three of his four sessions, but Classroom Management is never mentioned or selected anywhere in the transcript — the sessions concern nursery teaching, Primary Two, and phonics/blending, and the fourth is an unrelated general-knowledge question. `course_selected` is TRUE for session 3 despite him only ever typing "Phonics," a non-existent course that the bot explicitly declined to treat as a selection — that flag reads as a false positive. `asked_question` is TRUE for the pure-outreach session (session 2, zero incoming messages), the same false-positive pattern noted elsewhere in this batch. Module-start flags, `completed_quiz`, and `n_module_sessions`/`ever_completed_quiz` are all correctly zero — the legacy data agrees there was no structured course engagement. Recall cliff and spurious-event checks are not applicable: there are zero events throughout, so there is no point where logging goes quiet after real activity, and nothing to flag as a false positive.
+
+**Key assumptions:**
+- Treated the two-part exchange (nursery, then Primary Two) on 21 January as two separate general questions rather than one continuous request, since he never answered the bot's follow-ups on either before moving to the next topic.
+- Treated the unlabelled image sent on 2 September as a standard onboarding-flow asset rather than anything specific to his question, since the same file recurs identically across roughly 5,000 rows population-wide.
+
+**Bianca flag:** none. The 2 September image-plus-onboarding-restart looks odd in isolation but the attached image is a stock asset sent in ~5,000 other rows across the dataset — this is a population-wide pattern, not a defect specific to him.
+
+**Safeguarding flag:** none.

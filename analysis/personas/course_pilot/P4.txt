@@ -1,0 +1,59 @@
+# Story P4
+
+**Who:** Female primary teacher in Nigeria, Hausa-speaking (the bot addresses her with the Hausa honorific for a female teacher, and she writes to it in Hausa and in Arabic script at least once). She gives her students' grade as 5 and her class size first as 54, then as 50 on a second pass eleven days later. On materials she answers "some teaching aids" the first time and "few materials" the second. On learner level she says many students need extra help the first time, different levels the second. Scale-up cohort.
+
+**Span:** 22 May to 6 August 2026, 77 days. 14 sessions, 166 messages (64 from her, 102 from the bot). Four sessions carry real exchange; seven are unanswered bot pushes; three are two- or three-message touches.
+
+## What happened
+
+She opened the conversation herself with a greeting, and the first session ran a full half hour. She consented twice, worked through the five setup questions, and gave a wrong-format answer once — a bare number where a grade was wanted — which the bot caught and re-asked. She then chose to learn a skill, was shown four courses, and picked Teacher Wellbeing. The bot moved straight into module 1 on stress and wellbeing. She answered its reflective prompts in fragments of two or three words: a body signal, a phrase echoing the bot's own wording about things in your control, a chosen micro-action. The session stopped mid-module, on a bot question asking which strategy she would try first, with no reply.
+
+Seven days later the bot pushed a menu. She did not answer. It pushed again four days after that. On 3 June she answered the second push with the toolkit option — and the bot restarted onboarding from the beginning, welcome message and consent and all five setup questions again, rather than resuming her module. She answered them all a second time, with different numbers. Only after that did the bot tie her answers back to the wellbeing content, recap module 1, run a three-question quiz, tell her she passed, and offer module 2. She asked for a break.
+
+Thirteen days later the bot sent an update menu. Three hours after it, she replied with a numeral corresponding to "solve a challenge"; the bot answered by offering to resume wellbeing module 2. She sent nothing further that session. Six days on she wrote a short Arabic-script line about writing an animal's name; the bot declined on privacy grounds and offered an English spelling activity instead. She did not reply.
+
+The 6 July session is the disorderly one. She typed a menu request and a challenge request within seconds of each other, then sent the menu word twice more. The bot returned the main menu three times in forty seconds, sent two empty messages, then offered a course list. She typed maths; the bot restated the list, sent another empty message, then started her on the maths course. Four minutes into the maths content, asked to name a daily counting routine, she answered with the word "reading" — and the bot switched her into the reading course, which then asked her three language-and-materials questions she did not directly answer. She went back to the menu, chose the toolkit, and finished the session in Hausa: asking for Hausa-language support, a garbled word the bot could not parse, and a Hausa numeral.
+
+Next morning she asked for a science lesson on germination for a primary class of a given length, then reissued it for a different year group. The bot produced a full lesson plan across five messages. She then went to the toolkit, sent "wellbeing" and "energy" nine seconds apart, took an energy shifter, asked for another twice, and finally typed a phrase about personal development. That is her last substantive activity.
+
+Four more bot pushes followed across July. On 6 August she answered one with the learn-a-skill option; the bot replied with a six-item skills menu framed around personal development rather than the four courses. The record ends there, with the bot's question unanswered.
+
+## What the event record says
+
+The structured record agrees on the spine and misses several things at the edges.
+
+It captures the first onboarding correctly, the wellbeing course start, the quiz and the module-1 completion, the maths course start, and all three energisers by name. Grade level is detected but resolved to a null value, even though she gave a usable answer on the second attempt.
+
+Four disagreements matter. First, the entire second onboarding pass on 3 June produced no onboarding events at all — no gender, no class size, no materials tier — despite being a complete re-run with different answers. The revised class size and materials tier exist only in the conversation. Second, the reading-course start on 6 July is not recorded as a course start, so the record shows two courses begun where the conversation shows three. Third, session-level course labelling is wrong in the direction that matters: the first session is typed as reading module progression when the course she chose was wellbeing, and the 3 June session, which contains a quiz pass and a module completion, is typed as onboarding with the course labelled classroom management. Fourth, every one of the seven unanswered bot pushes is flagged as a session in which she asked a question, which cannot be true — those sessions contain no incoming message. The one session where she did put a question to the bot, the Arabic-script one, is flagged as no question asked.
+
+Contact-level course flags are all zero and the module counters for classroom, maths and reading all read zero, which is consistent with the known limitation that Teacher Wellbeing has no flag column. The quiz-completion flag is correct.
+
+## What is ambiguous
+
+Whether she chose Teacher Wellbeing or drifted into it. It was the first course listed, and its description in the menu is the reading course's description, apparently mislabelled. Both readings fit: she wanted wellbeing, or she took the top option.
+
+Whether her short answers are engagement or compliance. Her incoming messages average about three characters. Several are single words, one is a thumbs-up in place of a written answer to an open quiz question. That is consistent with a busy teacher tapping through, with typing cost or airtime cost, or with genuine brief engagement — the record cannot separate them.
+
+Whether "reading" on 6 July was a course switch she intended or an answer to the counting-routine question that the bot misread as a menu selection. The position in the exchange favours the second, but she does not object afterwards, so she may have wanted it.
+
+Whether the repeated menu requests on 6 July are impatience with a slow bot, message duplication on her side, or an attempt to escape a state she was stuck in.
+
+Whether the long silences are disengagement, airtime, school holidays, or a phone shared with others. Nothing in the record distinguishes these.
+
+## What an interviewer should ask
+
+What did she think happened on 3 June when she came back and the bot started her over from the welcome message — did she notice it was a repeat, and did she mind?
+
+Which course does she believe she was taking, and did she ever know she had been moved from maths to reading in a single message?
+
+The germination lesson plan is the only thing she asked for in her own words, unprompted, and she asked for it twice with different year groups. Did she use it, and is that the kind of help she actually wanted from the start?
+
+She writes to the bot in Hausa and in Arabic script. What language does she want this in, and did switching languages feel like something the bot supported or something she was testing?
+
+## Doesn't fit
+
+The trajectory does not resemble either a course-completer or a drop-off. She completed one module and passed one quiz, then never returned to a course structure again, but she also kept coming back for eleven weeks — for a lesson plan, for energisers, for Hausa vocabulary, for personal development. Her use moved from structured course to on-demand utility without ever formally leaving the course. The bot's own framing changed underneath her too: her last exchange offers six personal-development skills, not the four courses she was shown in May.
+
+Separately, the bot sent four empty messages across two sessions and repeated its main menu three times in forty seconds. Neither is her behaviour, but both shape what the record shows of her.
+
+**Safeguarding flag:** none

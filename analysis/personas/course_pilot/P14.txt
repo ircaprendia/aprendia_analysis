@@ -1,0 +1,57 @@
+# Story P14
+
+**Who:** Female Primary 1 teacher in Nigeria, pupils aged 6 to 7, class of about 40, teaching with a board and her voice only (self-reported as the most limited materials tier), pupils at mixed levels and new to English. Greets in Arabic-Islamic form and is addressed by the bot with a Hausa honorific; the bot's own replies reference Northeast Nigeria. Scale-up cohort. Never stated a single main challenge.
+
+**Span:** 16 January to 30 July 2026. 20 sessions, 110 messages (43 from her, 67 from the bot). Her last message was 5 July; the remaining three weeks are unanswered bot broadcasts. Her messages are short, a median of 13 characters.
+
+## What happened
+
+She opened with a greeting and no request. The bot offered help; she tapped a question button, then a classroom-tips button, then a change-topic button, then typed her grade and pupil ages. Offered a menu of four areas, she chose classroom management, and the bot moved straight from that tap into Module 1 of the classroom management course, describing it as a sequence of strategies unlocked by a reflection and a quiz. She confirmed she was ready and received the first strategy, on predictable routines, with an image and a reflection prompt asking what greeting routine she would add. She did not answer it. She tapped for more detail, then for quick steps, then tapped through to early reading, and the session ended on the bot's menu of reading sub-topics with no reply. Twenty-two messages in seven minutes.
+
+Two days later she typed a request for a Primary 1 English lesson plan on the alphabet. The bot ran a four-question intake; she answered each, sent an affirmative twice within fifteen seconds, and received a preview and then a PDF. That is the only completed task in the record.
+
+Then a gap of six weeks. A bot nudge on 28 February drew a reply the next day; the bot told her she had last been at the onboarding introduction and replayed it. She did not respond. Eleven weeks later she said hello, was served the onboarding introduction again, ignored it, and asked instead for the Primary 1 third-term English syllabus. The bot asked her to clarify a typo, she did, and she got a topic list. A week later she asked for a short story, then one for Primary 4, then a short drama script, with no greeting or menu.
+
+On 2 June she opened by typing a lesson-note request; the bot ignored it and started onboarding from the beginning, including consent and privacy screens. She completed all five profile questions. The bot then answered her drama question from nine days earlier. She re-sent the lesson-note request, got nothing, sent a one-word greeting, and then received both the lesson note and a generic hello. Later that day she tapped into the toolkit menu and stopped there.
+
+From then on she used the bot as a definitions service: tropical climate, dancing and its origins, carbohydrate. Each was one or two turns, each answered, each followed by an offer of classroom activities she never took up. On 17 June she replied with a single digit to the previous day's broadcast; the bot mapped it to a toolkit activity rather than the skill-learning option the broadcast had numbered one. After 5 July she sent nothing. Six further broadcasts went unanswered.
+
+## What the event record says
+
+The structured data disagrees with the conversation in four places.
+
+Session 1 is typed as module progression on the Reading course, module 1, with quiz completed. The module she actually entered was classroom management. Reading appears only because she tapped an early-reading button at the very end of the session, after leaving the module. No quiz appears anywhere in the whole record, and the contact-level field for ever having completed a quiz is also set true. The event schema itself is more accurate: it logs one course start, classroom, on 16 January, and nothing further.
+
+Class size is logged as an event on 18 January with an empty value, even though she gave a range in words that day. The 2 June onboarding, where she typed a plain numeric answer, produced events for gender, grade, materials and learner level but no class-size event at all. The one turn with the cleanest answer is the one that was missed.
+
+Eleven sessions carry a course label, mostly classroom management, in which she selected no course; the course-selected flag is false in all twenty. The labels appear to be carried forward rather than observed, and a reader taking them at face value would conclude she was working through a course for six months.
+
+She is clustered as a power user. Nine of her twenty sessions are unanswered bot outreach and only a quarter are marked substantive. Whether the cluster is wrong or is picking up something other than volume is not resolvable from this record.
+
+## What is ambiguous
+
+Whether she ever understood the course offer. She tapped classroom management from a list of topics and was placed inside a structured module without an intermediate step. Two readings fit: she chose a course and abandoned it after one strategy, or she asked for tips and did not register that a course had begun. Her next action, tapping to another topic entirely, fits both.
+
+Whether the repeated onboarding drove the shift in how she used the bot. From May onwards she stopped greeting it and stopped using menus, opening every session with a direct content request. That is consistent with learning that free text works and menus do not, and equally consistent with her wanting different things at different times. The record cannot separate these.
+
+Whether the definitions she asked for were for her class or for herself. Tropical climate, dancing, and carbohydrate are all primary curriculum content, and she teaches Primary 1, where carbohydrates and climate would be unusual. She may be preparing for a class she also teaches, checking her own knowledge, or answering something a pupil asked.
+
+Whether the silence after 5 July is disengagement, airtime, term dates, or a device change. Nigerian school terms and the timing of the gap are both consistent with a holiday break. Nothing in the record distinguishes them.
+
+Whether the two empty bot messages, one before the strategy image and one at the start of the 2 June session, were media sends or failures.
+
+## What an interviewer should ask
+
+What did she think she was agreeing to when she tapped classroom management, and did she know a course had started?
+
+What happened when the bot restarted her setup for the third time in June, and why did she complete it that time when she had ignored it twice before?
+
+What were the definition questions for, and did anything she received from the bot reach a classroom?
+
+Why did she stop in July, and does she still have the number saved?
+
+## Doesn't fit
+
+She completed one full profile, one full lesson-plan intake, and one module opening, all at different points across six months, and never returned to any of them. Most patterns show either a run at a course or pure ad hoc use. Hers is a repeated willingness to start structured things and no instance of continuing one. The record contains no refusal, no complaint, and no expressed confusion — she simply moves on each time, which makes the absence of any signal about why the more conspicuous.
+
+**Safeguarding flag:** none

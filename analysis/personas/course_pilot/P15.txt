@@ -1,0 +1,22 @@
+# Story P15
+
+**Who:** Female Primary 2 teacher in Nigeria, Scale-up group, addressed by the bot as "Malama." Class of 50, materials "very limited" (board and voice only), learners needing extra help on both onboarding passes. Bot references Northeast Nigeria.
+**Span:** 22 May to 1 September 2026, 103 days. 13 sessions, 115 messages (43 hers, 72 the bot's). Five sessions are unanswered bot outreach. Clustered as "Occasional users."
+
+## What happened
+
+She opened with a greeting, moved through consent and setup without friction, and chose "Learn a skill." Offered four courses, she picked Teacher Wellbeing, received the course description and the prompt to start Module 1 — and instead of answering, typed "Main menu." She never returned to that module. She went to the Classroom Toolkit, picked a wellbeing moment, cycled through two tension-release exercises a week later, then went quiet for ten days. On 8 June she typed "Wellbeing" and the bot restarted onboarding from scratch; she didn't complete it. The next day she tried "Solve a Challenge," which triggered a second full onboarding — she answered all five questions again, identically to the first, and was routed into a genuine, well-matched large-class-management exchange (tips, a routine example, organising groups) that continued productively across two more sessions in mid-June. Late June brought two short exchanges on teaching addition to Primary 2. After 9 July, four outreach messages went unanswered until 1 September, when she resurfaced once for a single toolkit energiser and stopped.
+
+## 🧩 Event schema
+
+Recall cliff, confirmed. The event_schema logs nine events, all in the first two sessions (22 and 29 May): five onboarding facts, one `course_start` (wellbeing — accurate, matches her explicit selection), and three `wellbeing_moment_delivered` rows matching the toolkit exercises. From 8 June onward — five further sessions of real activity including a second full onboarding, roughly nine turns of large-class and addition content that fit the schema's own `challenge_delivered` event type, and one energiser that fits `energizer_delivered` — nothing was logged. Both event types exist in the vocabulary (confirmed against the full event_schema.csv) and simply never fired for her after session 2. No spurious events: every logged event corresponds to something real and substantive in the transcript, not a menu offer or passing mention.
+
+Legacy fields disagree in three places. `which_course` labels session 1 as Reading (she chose Teacher Wellbeing) and every subsequent session as Classroom (she never touched Classroom Management once, and `course_selected` is FALSE in all 13 sessions) — the label looks carried forward rather than observed, matching the pattern seen elsewhere in this batch. `asked_question` is TRUE for four sessions that are pure unanswered bot outreach with zero incoming messages (sessions 6, 10, 11, 12) — a clear false positive on sessions where she said nothing. The second onboarding (session 5, 9 June) reproduced all five profile answers verbatim in form to session 1, yet produced zero onboarding events — either a dedup design choice or a second recall gap, not resolvable from this record alone. Module-start flags, quiz flags, and `select_course` are all correctly zero throughout — she never entered a module or took a quiz, and the legacy data agrees on that.
+
+**Key assumptions:**
+- Treated her typing "Main menu" immediately after being offered Module 1 as abandonment of the wellbeing course, not a routing error — the bot's prompt was clear and her reply was a deliberate menu command.
+- Treated the two blank Outgoing rows (8 June, 9 June) preceding the onboarding intro text as a template artefact rather than a failed media send, consistent with the same pattern noted in other reads.
+
+**Bianca flag:** none. The 8 June and 9 June onboarding restarts match a pattern already visible in other contacts in this cohort (typing a menu word after a stall triggers a full re-onboarding rather than resuming context) — this looks like a systemic, already-documented behaviour rather than a defect specific to her, so I'm not raising it fresh here.
+
+**Safeguarding flag:** none.

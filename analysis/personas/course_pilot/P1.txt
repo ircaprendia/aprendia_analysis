@@ -1,0 +1,59 @@
+# Story P1
+
+**Who:** Female primary headteacher in Nigeria, Scale-up group. At setup she gave her students' grade as 3, class size 65, materials "very limited" (board and voice only), and learners "most follow the lesson". She identified herself as a headteacher in her second session and asked for leadership support. Over the following weeks she referred to several different classes she plans or supervises — Primary 4 with 35 pupils, Nursery 2 with 20, Primary 2 aged 7 to 8 — so the single class-size figure of 65 does not describe her whole teaching reality. She uses English and Hausa, and some of her requests concern Arabic and Islamic-school content. Her stated difficulties, across the record, are learners arriving without materials, classroom noise, very large classes, and pupils not grasping specific topics.
+
+**Span:** 22 May 2026 to 7 August 2026, 78 days. 26 sessions, 278 messages, of which 109 are hers and 169 the bot's. Her messages average 8 characters; the bot's average 185. Eight sessions are bot outreach with no reply. The clustering step labels her a power user.
+
+## What happened
+
+She opened by greeting the bot, consented to the AI and privacy notices without hesitation, and answered all five setup questions in under seven minutes. Offered the three-way menu, she chose Solve a Challenge rather than a course, and described learners struggling because of home background. The bot gave a three-step lesson routine and asked a yes/no check; she acknowledged it.
+
+Two hours later she volunteered that she is a headteacher and wanted leadership development. The bot told her plainly that no leadership course exists and offered Classroom Management or Teacher Wellbeing as substitutes. She picked Classroom Management. This is the clearest steering event in the record: she asked for one thing, was told it was unavailable, and accepted a nearest-available alternative within two turns.
+
+Module 1 then ran well across four sessions over four days. She answered the open reflective prompts in full sentences rather than menu numbers, twice chose to try one strategy before receiving the next, and used the bot's pause-and-resume function correctly. On 25 May she asked for the summary before the quiz, took a three-question quiz, and completed it.
+
+On 3 June she typed a request to continue to the next module. The bot instead sent an empty message and restarted onboarding from the welcome screen. The consent notices replayed. On 5 June it asked her gender and grade level again. She twice tried to steer it back, saying it had taken her to something else and naming effective school management as what she wanted; the bot ignored both and continued to the next setup question. She then stopped for fifteen days. When she returned on 20 June with a greeting, the bot replied that her input was not a valid option and reissued the stalled materials question. She answered it, this time saying many students need extra help — different from her May answer.
+
+The 20 June session is the largest in the record: 80 messages in an hour. She finished Module 1, began Module 2, then broke out to the menu, started the Maths course, broke out again mid-lesson, ran a Solve a Challenge on large classes, pulled two movement energisers from the toolkit, and finally asked how to teach parts of speech when only a few learners understand. She then sent a single word that reads as a Nigerian personal first name, and the bot switched into Hausa and built a parts-of-speech lesson around it.
+
+From that point the pattern changes. Between 25 June and 11 July she used the bot almost entirely for subject content and lesson preparation: controlling noise, the difference between pollination and fertilisation, germination for Primary 4, the Arabic alphabet, two-letter words for Nursery 2, germination again for Primary 2. Interleaved with these she took energisers and teacher wellbeing moments from the toolkit. On 8 July she started the Teacher Wellbeing course, replied twice with a single acknowledgement at 14 and 20 minute intervals, and then did not answer the first reflective question. That course stops there.
+
+Her last exchange was 11 July. Three outreach messages went unanswered. On 7 August she typed Learn a Skill, received the course list, and never replied.
+
+## What the event record says
+
+The event schema and the conversation agree on the substance. It logs her onboarding answers, the Classroom Management course start on 22 May, two quiz interactions on 25 May, Module 1 completion and a Maths course start on 20 June, four energisers, two wellbeing moments, three challenges, and the Wellbeing course start on 8 July. All of this is visible in the text.
+
+Three disagreements matter. First, `contacts_data` records every module-start flag as zero, all three course-module counts as zero, and `select_course` as zero, for a teacher who demonstrably started three courses and completed a module quiz. Those flags are legacy and version-pinned; they are simply not tracking this bot version. Second, `session_data` assigns a course to sessions where no course activity occurred, and gets the important one wrong: the session in which she chose Classroom Management is labelled Reading, while the event schema correctly records a classroom course start in that same session. Third, `asked_question` is TRUE for all seven sessions that consist of a single outbound broadcast with zero incoming messages. That is a false positive on sessions where the teacher said nothing at all.
+
+Two further gaps. Her Module 2 start on 20 June produces no event, though Module 1 completion in the same session does. And `n_question_sessions` is zero for a teacher who asked at least six substantive content questions, while `n_lesson_sessions` is zero for one who repeatedly asked for lesson plans. Her `pct_substantive_sessions` is 0.19, which reads as low for this record.
+
+## What is ambiguous
+
+The 3 June onboarding restart is a bot fault by any reading, but its effect is not. She may have disengaged for fifteen days because the restart was annoying, or the gap may be unrelated — it coincides with a period when she was not messaging at all, and she came back and worked hard on 20 June.
+
+The ending is genuinely unresolved. She typed Learn a Skill on 7 August, saw the course list, and stopped. That fits abandonment at the point of choosing, but it equally fits an interruption, a lost connection, or exhausted airtime. Nothing in the record distinguishes these.
+
+Whether the bot met her actual need is unclear. She asked for headteacher leadership on day one and again on 5 June. She never received it. She stayed for eleven weeks anyway, but used the tool for lesson content rather than for the courses she was steered into. That is consistent with the courses not fitting, and equally consistent with content questions simply being more urgent day to day.
+
+Her two contradictory answers about learner level — most students follow in May, many need extra help in June — could be a changed class, a changed judgement, or careless answering of a repeated question.
+
+## What an interviewer should ask
+
+What did she expect from leadership support, and what did she make of being told the courses did not cover it?
+
+When the bot restarted setup and then ignored her two attempts to redirect it, what did she think had happened, and did she consider stopping?
+
+She asks content questions across at least four subjects and three age groups. Is she teaching all of these herself, supervising teachers who are, or preparing material for them?
+
+What happened on 7 August after the course list appeared, and what would have made her reply?
+
+## Doesn't fit
+
+Her interaction shape is unusual. She writes eight characters on average while receiving 185, and half her turns are single digits or a menu word — yet when the bot asks an open reflective question inside a module she writes considered two-clause answers. The brevity is selective, not a general style.
+
+She also crosses registers the design does not anticipate: a prayer sent to the bot as if to a person, a spontaneous switch into Hausa that the bot followed, and Arabic-alphabet teaching alongside primary science. The clustering step calls her a power user, which is defensible on volume, but the label describes a course learner and she is not really behaving as one after 20 June.
+
+Finally, a data-protection observation rather than a safeguarding one: after the bot warned her not to share student names, she sent a single word that reads as a personal first name, and the bot built a worked lesson around it. Nothing about the exchange suggests harm, but the warning did not hold.
+
+**Safeguarding flag:** none

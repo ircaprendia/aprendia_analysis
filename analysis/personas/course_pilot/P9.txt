@@ -1,0 +1,63 @@
+# Story P9
+
+**Who:** Female Nigerian primary teacher, pilot cohort. Her self-description changed across three onboardings. In August 2025 she reported students aged 6–8, Primary 2 (then corrected to Grades 1, 2 and 3), textbooks only, and named classroom management with a large class as her main difficulty. In September 2025 she described students aged 9–10; in November 2025 she asked for material for a nursery class aged 3–4. In June 2026 she reported teaching Primary 1 to 6, 25–45 students (later 25–35), "few materials" (later "some"), mixed learning levels. Classroom language Hausa; children learning to read in English and Hausa; a few textbooks for reading. The record does not say whether she is multi-grade, moved class, or was answering loosely.
+
+**Span:** 21 August 2025 to 6 August 2026. 53 sessions, 400 messages (163 from her, 237 from the bot). Last message she sent: 10 July 2026. The nine sessions after 9 July 2026 are unanswered bot outreach.
+
+## What happened
+
+She opened by saying hello, accepted the AI disclosure, and answered the six onboarding questions in a single morning. Two hours later she picked course selection over open-ended help, was shown the three courses, and chose Classroom Management. She began Module 1 and worked through the opening framing and Strategy 1 of 6, offering a morning song as her greeting routine. She reached Strategy 2 that evening.
+
+The next day the flow broke. She answered the Strategy 2 prompt, and instead of continuing, the bot asked her the onboarding challenge question again. Over the following two days it re-ran three onboarding questions, then returned her to the top-level menu. She chose course selection again and this time picked Reading. She worked through the reading module across five short sessions to 4 September, then went quiet for three weeks.
+
+On 26 September she said hello and was put through onboarding a second time. Mid-way she interrupted with a question about how to teach a story. The bot asked her to finish the age question first, then answered. From that point the pattern changed: for roughly a month she used it as a request line, taking a story-retell activity, a drama activity, large-class grouping advice, group roles, and tips for quiet learners. Her replies were short, usually one line, often just "Yes".
+
+On 31 October a reminder brought her back and restarted Classroom Management Module 1 from Strategy 1. She repeated her morning-song answer. She then began using the bot's shortcut buttons heavily — "More details", "Quick Steps", "Example Case Study" — pressing them at nearly every strategy across Reading, Classroom Management and Maths.
+
+Her densest session was 14 November: 94 messages. She moved through the reading module, asked for a short story for a nursery class, supplied the age and length, received one, asked for it in Hausa, received a Hausa translation and a Hausa lesson plan, then a PDF. She then typed "Quiz Me!", took the Classroom Management Module 1 quiz and passed it, was offered Module 2, replied "Classroom Management", was shown the course menu instead, chose Maths, and completed Maths Module 1 including a four-question quiz spread over four sessions. She continued Maths Module 2 through late January 2026.
+
+Then a three-month gap. In May and June 2026 the bot was upgraded and she was put through onboarding a third time, with two onboarding scripts apparently running at once and asking overlapping questions. She selected Learn a Skill and Building Strong Readers, answered the language questions, and received Module 1's opening — twice, in duplicate. In July she used the Classroom Toolkit for wellbeing stretches, then asked for Learn a Skill twice and got the same menu both times. Nothing after that.
+
+## What the event record says
+
+The structured record disagrees with the conversation in several places.
+
+Three course starts are logged: Classroom Management (21 Aug), Reading (23 Aug), Maths (14 Nov). At least four further course entries are visible in the messages and are not logged — the Classroom Management restart on 31 October, the Reading restart from the Menu command on 11 November, the Module 2 Classroom Management start on 14 November, and the Building Strong Readers selection on 4 June 2026 under the new bot. The June 2026 selection is the clearest miss: an explicit course choice followed by course-specific setup questions, with no course_start event.
+
+Quiz coverage is partial. The Maths Module 1 quiz ran to four questions across sessions 23 to 26, but only two quiz_interaction events were captured, both in session 23's follow-on. The two questions answered in later sessions produced a module_complete but no interaction rows.
+
+The June 2026 onboarding logged class size, materials tier and learner level, but not the gender and grade answers given in the same sequence.
+
+Session subtype labels are unreliable. The 21 August session in which she selected and started Classroom Management is labelled Reading. The 31 October evening session, entirely Classroom Management strategies, is labelled Maths. Sessions 29 and 33, both Maths Module 2, are labelled Reading. The 94-message session of 14 November covers Reading, a Classroom Management quiz and Maths Module 1, and is labelled Reading alone.
+
+The contact-level summary is stale relative to the message file: it records 315 messages and 33 sessions, which corresponds to a cutoff around 29 January 2026. The message and session files run seven months further. Anything computed from the contact row understates her activity. Her cluster label is Power users.
+
+## What is ambiguous
+
+Whether she completed courses or the bot lost her place is unresolvable from the record. She reached Classroom Management Module 1's quiz on 14 November having been shown only two of its six strategies — Strategies 1 and 2, twice each, in August and October. She passed a quiz question about student choices she had never been taught. Either the quiz was served out of sequence, or intervening strategy content exists that the message log does not hold.
+
+The heavy use of "More details" and "Quick Steps" fits two readings. It is consistent with genuine appetite for practical detail; it is equally consistent with the buttons being the cheapest available reply to an open reflection question she did not want to answer in prose. She frequently pressed both in succession on the same strategy, which the second reading explains more economically.
+
+The long gaps — three weeks in September 2025, three months from late January to May 2026 — cannot be attributed. They coincide loosely with what may be term breaks in Nigeria, but the record contains no holiday marker, and airtime, handset access and loss of interest are equally available explanations.
+
+Whether her class actually changed is unclear. Ages 6–8, then 9–10, then a nursery request, then Primary 1 to 6 could describe a teacher who moved, a teacher covering multiple grades, or a teacher giving whatever answer the question seemed to want.
+
+Finally, the silence after 10 July 2026 has no in-record cause. Her last two messages were both "Learn a Skill", and both returned the same menu rather than the lesson. Whether that repetition ended the relationship, or whether she simply stopped, cannot be told apart.
+
+## What an interviewer should ask
+
+What did she do with the Hausa story and lesson plan she asked for and received in November — was it taught, and to whom? That is the single clearest instance of the bot producing something usable, and the record ends at the PDF.
+
+What did she understand "More details" and "Quick Steps" to be for? Whether these were content requests or a way past reflection prompts changes how the buttons should be designed.
+
+Did she notice she was re-onboarded three times, and asked her main classroom challenge on four separate occasions? If she did, what did she conclude about whether the bot remembered her?
+
+What happened between late January and May 2026, and what would have brought her back sooner?
+
+## Doesn't fit
+
+Her handling of the 14 November session resembles no course-taking pattern I can name. Inside 94 messages she finished a reading module, commissioned and translated a children's story, requested a lesson plan and a case study, self-initiated a quiz for a different course, passed it, was offered the next module, asked for Classroom Management by name, was shown the course menu instead, and started Maths. She treated the three courses as one pool of material to be pulled from in any order, not as sequences to be finished. The bot's own menu logic could not hold that shape and kept returning her to the top.
+
+Separately, the twice-duplicated bot messages in June 2026 — two versions of the same reading strategy, two branch prompts, two wellbeing stretches for one request — suggest two flows running against her thread at once. She did not comment on it.
+
+**Safeguarding flag:** none.

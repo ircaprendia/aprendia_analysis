@@ -1,0 +1,134 @@
+# aprendIA briefing note — #5
+
+*Philip Blue — 3 September 2026 | Nigeria (Borno, Adamawa, Yobe)*
+*Questions informed: Q-001, Q-002, Q-012, Q-044, Q-053, Q-055, Q-062, Q-070, Q-071, Q-074*
+*Status: Draft*
+
+---
+
+## In a nutshell
+
+We hold ten insights ready to act on and six ready to test. Six of the ten actions are things to stop doing rather than things to build, which makes them cheap and hard to argue with. The largest is that roughly 30% of enrolled teachers never adopt at all: 1,761 of 6,206 contacts carry no event row, and 31.5% of occasional users have a single active day. A third of what we report as drop-off is therefore non-adoption, and the reminder programme is aimed at people with nothing to resume. Never-onboarded is the first new persona beyond power and occasional, and it is the best-evidenced thing in this synthesis; confidence-graduated is refuted at population scale, and data-cost-constrained is blocked rather than weak. The team needs to decide two things this cycle: whether to split activation from retention in every engagement figure, and whether to hold the module-1 rebuild until Test 4 has re-established the barrier on the current bot.
+
+---
+
+## Data notes
+
+- Behavioural: 6,206 Nigeria contacts, 56,950 sessions, October 2025 to September 2026, from `data/nigeria/`.
+- Qualitative and self-report: the BIT insight deck, the implementation research report (draft 2, 3 September 2026 — educator survey n=341, classroom observation, student assessment n=1,257), and the Chris Yaw report. 116 claims extracted; 60 verdicted across three independent passes, agreeing on 91.7% and unanimous on every `supported` and `refuted` verdict.
+- The bot generation cutover runs 5 April to 18 May 2026. Any figure spanning it mixes product change with teacher behaviour, and the two cannot be separated after the fact.
+- Out of scope: instrument defects, withdrawn findings and corpus reproducibility, which go to a separate shorter note for Philip and Sheila.
+
+---
+
+## What this evidence can and cannot say
+
+Read every "because" in this note as consistent-with, not caused-by. Of 30 matched mechanism claims, 29 have evidence that the phenomenon occurs and only 12 have evidence of the specific signature the mechanism predicts. We can nearly always show the thing happens. We can rarely show why it happens, and that gap is the ceiling on the whole synthesis.
+
+Only one comparison here is genuine triangulation. Vaidehi Uberoi confirmed on 3 September that the BIT deck and the implementation research's qualitative component are the same dataset, so their agreement carries no evidential weight at all. The educator survey is the same cohort through a different instrument, which is weak corroboration at best, because sample-selection and self-presentation biases are shared and do not cancel. Behaviour against self-report is the only independent reading available. Nine of the ten act rows below rest on blind findings—produced before any qualitative claim was matched to them—which is the strongest evidentiary class in the register.
+
+---
+
+## Finding 1: A third of our drop-off never dropped in
+
+Three independent instruments put never-adoption near 30% of enrolled teachers. 1,761 of 6,206 contacts (28.4%) carry no event row at all, 31.5% of occasional users have a single active day, and 537 of 2,644 course-starters answered no onboarding question. Three separate measurements converging on the same share is a real population, not a measurement artefact. The limitation is that event-schema recall is unconfirmed, so some part of the 1,761 could be instrument failure rather than teacher behaviour, and the churn flag underlying the 31.5% never counts permanent leavers.
+
+This is the first new persona beyond power and occasional, and it changes what the reminder budget is for. Two other persona candidates resolve in the same pass. Confidence-graduated—the reading in which declining use means teachers need us less—is refuted at population scale: the within-person tenure signature it requires is absent (p=0.113) and intensity is flat among survivors. Data-cost-constrained is blocked, not weak: 60% of surveyed teachers cite running out of mobile data, and the pipeline carries no payload telemetry of any kind, so the mechanism has no behavioural signature to test against.
+
+**Possible explanations (not yet tested):**
+- Digital confidence — the first interaction is too hard to begin.
+- Anticipated effort — teachers judge the cost before trying.
+- Data cost — the first session is unaffordable, not unattractive.
+
+**Confidence:** High for the share, low for the cause — all three explanations predict the same near-zero trace and cannot be separated at this resolution.
+
+---
+
+## Finding 2: Most of what we can act on is a stop, not a build
+
+Six of the ten actions withdraw effort rather than adding it. There is no optimal reminder gap: response runs 12.2% under three days against 10.8% at 45 to 60 days, a 2.0-point spread at p=0.80, while copy moves response 8.3 points across campaigns. The variable the team fully controls moves the outcome four times as far as the one it has been tuning. That copy contrast is observational and confounded by date, audience and hour, so it names an experiment rather than a result.
+
+The qualitative research also describes the surviving 16%, not the user base. 1,008 of 6,206 contacts are power users, the 341-teacher research cohort was already 80% experienced with phones for professional learning, and self-reported weekly use runs 42.2% against 4.5% to 23.1% observed. That is a factor of two to nine, and only one of the two numbers is measured on everybody. This is not evidence the qualitative work is wrong—the two bodies describe different populations by construction—but self-report should stop appearing as an engagement metric in programme or donor reporting.
+
+**Possible explanations (not yet tested):**
+- Courtesy and recall bias inflate self-reported frequency.
+- The research cohort genuinely uses the product more than the population does.
+- Both, in unknown proportion.
+
+**Confidence:** High — the divergence replicates across instruments and the direction is not in question.
+
+---
+
+## Finding 3: The course barrier sits after exposure, on a bot that no longer exists
+
+Teachers do start courses; they stop inside module 1. Of 1,052 menu-exposed teachers, 74.4% started a course and 641 (60.9%) then progressed no further, against 269 (25.6%) who never started—a started-then-stalled group 2.4 times the never-started group. The funnel agrees: module 1 to module 2 converts at 9.1%, and 496 of 645 pilot teachers (76.9%) never got past module 1. The lever is module-1 content and progression design, not course titling.
+
+This finding is generation-bound and the constraint is binding. The `given_options` exposure marker last fires on 28 April 2026, inside the transition window, so all 1,052 exposed teachers met a bot that no current teacher meets. We cannot say the barrier still sits where it sat. What we can say is that it sat after content exposure on the previous generation, and that Test 4 would re-establish it and test the lever in one design. Do not fund a large module-1 rebuild before that test runs.
+
+**Possible explanations (not yet tested):**
+- Module 1 delivers its payoff too late to earn a second module.
+- Progression friction is mechanical, not motivational.
+- Teachers got what they came for in module 1 and left satisfied.
+
+**Confidence:** Medium — the 641-against-269 margin would survive substantial recall failure, but the result cannot speak to the current product.
+
+---
+
+## The ten actions
+
+| # | Action | The number behind it | Limitation |
+|---|---|---|---|
+| 1 | Split never-activated from churned in every engagement figure; move effort from retention messaging to first-session activation | 28.4% carry no event row | Cause of non-adoption unidentified |
+| 2 | Stop using survey self-report as an engagement metric; sample the next research round from behavioural strata | 42.2% self-report against 4.5–23.1% observed | No phone-to-contact_id bridge, so no within-person comparison |
+| 3 | Redirect effort from course titling to module-1 content and progression; front-load the payoff | 641 stalled against 269 never-started | Generation-bound; hold pending Test 4 |
+| 4 | Stop tuning the reminder interval; move that effort to copy | 2.0-point spread, p=0.80 | Covers 171 days, one campaign's copy |
+| 5 | Stop counting calendar troughs as churn; build a deliberate term-restart moment | Weekly actives fall to 36 on 29 December | No geographic field, so term dates are not sourced |
+| 6 | Stop reporting reduced reliance as success; treat declining use as attrition | Tenure term not significant, p=0.113 | Rules out graduation at population scale, not per teacher |
+| 7 | Treat ad hoc help as a first-class surface with its own quality bar, not an on-ramp | Course use 69%→46%, ad hoc 29%→45% | Measured across the cutover; part is product change |
+| 8 | Do not build the roadmap around lesson planning; resolve the catch-all first | 16.8% of demand sessions, behind a 33.5% catch-all | 79.4% of sessions carry no subtype |
+| 9 | Stop expecting broadcasts to reactivate dormant occasional users | 13.9% against 10.3%, p=4.1e-5 | Partly definitional; only a holdout separates it |
+| 10 | Schedule drops against observed demand: peaks at 10:00 and 20:00, Tuesday 2.2× Saturday | 3,922 sessions at 10:00 | Demand-side only; the send-hour half was withdrawn |
+
+Row-level evidence, claim IDs and full caveats are in `phase9_triage.csv`.
+
+---
+
+## The strategic question this briefing surfaces
+
+Is aprendIA an adoption problem or a retention problem? The two readings imply different budgets. Theory A says we have a working product with a leaky funnel, and the answer is better content, better progression and better prompts—everything in actions 3, 5 and 7. Theory B says roughly a third of enrolled teachers never reach the product at all, and no amount of retention work touches them, so the marginal pound belongs at first contact.
+
+The evidence currently favours Theory B, and the cost of acting on it is low, because the first move is a reporting change rather than a build. But we cannot yet say activation is achievable. Nobody has attempted to activate a never-adopter, and the population is defined by absence, which makes it hard to reach and impossible to characterise from inside the product.
+
+The second question is narrower and more urgent. We know where the course barrier sat on the old bot. We do not know where it sits now, and the module-1 rebuild is the largest piece of work any finding here implies.
+
+---
+
+## What we still need to answer
+
+| Question | What is needed |
+|---|---|
+| Q-074 Did engagement fall when the daily campaign was retired on 5 April 2026? | Difference-in-differences on teacher-initiated sessions per contact per week, 8-week pre-window, clean 4-week post-window to 3 May. Runnable today. |
+| Can never-adopters be activated at all, and by which of the three mechanisms? | Three-arm randomised first session: assisted onboarding, data allowance, simplified first prompt. Needs the phone bridge or SSO cooperation. |
+| Does the module-1 barrier hold on the current bot? | Randomise a shortened, value-front-loaded module 1 among post-18 May starters; outcome is module-2 start within 30 days. Requires CF-1 and CS-1 fixed first. |
+| Which reminder copy works, holding everything else fixed? | Two or three copy variants within a single send; outcome is response inside the 90-minute window. Ties to the holiday A/B proposal. |
+| Q-044 Does use resume on its own at term start? | Randomise a term-restart message against none among teachers dormant through the break. |
+| Q-070 What is the causal uplift of a reminder? | A randomised holdout. Every reminder figure here is correlational without it. |
+
+Ten further insights are blocked on instrument fixes rather than on evidence. The highest-value single fix is the phone-to-contact_id bridge, which would unblock geography, peer diffusion and supervisor effects at once; the cheapest is carrying the Telerivet campaign identifier through the pipeline, which unblocks every future reminder analysis.
+
+---
+
+## What we are setting aside
+
+Eight items are discarded, and none needs discussion. Two are worth naming so nobody cites them later: the Chris Yaw report carries no sample size, sampling frame, denominator or coder reliability, and cannot support a verdict on anything; the student assessments are baseline-only with no follow-up and say nothing about aprendIA, whatever their instrument quality. The remainder are claims about offline behaviour or internal states that a message log cannot reach in principle.
+
+---
+
+## Implications
+
+- **Product:** Split activation from retention in the dashboard now, because 28.4% of contacts have never had a first interaction to resume.
+- **Product:** Hold the module-1 rebuild until Test 4 reports, because all 1,052 teachers behind the barrier finding met the previous bot.
+- **Product:** Give ad hoc question-answering its own quality bar and routing, because it has overtaken course-taking 45% to 46% and is not a funnel into it.
+- **Programme:** Retire reminder-interval tuning and put the effort into copy testing, because timing moves response 2.0 points at p=0.80 and copy moves it 8.3.
+- **Programme:** Stop quoting self-reported weekly use in reporting, because it exceeds observed use by a factor of two to nine.
+- **Programme:** Commission the phone-to-contact_id bridge as a one-off script, because it is the single fix standing between us and geography, gender and peer-effect analysis.

@@ -1,0 +1,34 @@
+# Data — never commit
+data/
+data_raw/
+outputs/
+
+# Re-identification key: maps persona labels to contact_id. Stays local.
+analysis/personas/course_pilot/key.csv
+
+# Gold standard and sample rosters — raw message threads and contact_ids.
+# The labelling tool embeds the message text in the HTML itself, so it is as
+# sensitive as the CSV. Note the flattened paths: this repo has
+# event_schema/, not ai_led_analysis/event_schema/.
+event_schema/gold_standard/gold_sample_sessions.csv
+event_schema/gold_standard/gold_label_tool.html
+event_schema/gold_standard/gold_answer_key.csv
+qual_quant_synthesis/pilot_sample.csv
+
+# Other people's deliverables and binary duplicates — held in Dropbox
+*.docx
+*.xlsx
+*.pdf
+
+# Annotated conversation output — contains teacher message content
+data/annotation/
+
+# Local paths
+.Renviron
+
+# R and RStudio clutter
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+.DS_Store

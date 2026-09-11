@@ -1,0 +1,57 @@
+# Story P7
+
+**Who:** Male primary teacher in Nigeria, Scale-up group. Teaches Arabic Language to Primary 5. Reports very limited materials (board and voice only) and a class where many students need extra help. Names pupils arriving without any materials of their own as his difficulty. Class size never captured. The bot addressed him throughout with a gender-neutral honorific despite recording his gender.
+
+**Span:** 2 June 2026 to 6 August 2026. 17 sessions, 228 messages. His own turns average under 8 characters; the bot's average nearly 200. One churn and one reactivation recorded. Clustered as an occasional user.
+
+## What happened
+
+He opened with a one-word greeting on a June evening, agreed to begin, accepted the AI and privacy notices, and said he was ready for the five setup questions. Setup then broke. Asked his gender he answered male; asked his pupils' grade level he answered male again; asked his class size he answered Primary 5. The bot did not correct either slip and moved on. He answered the materials question with the lowest tier and the learner-level question with a two-word fragment, at which point the bot told him his message looked incomplete and invited him to say more.
+
+His reply was a question about who he was talking to. The bot explained it was a private support tool for teachers, and he then named his problem: pupils do not bring materials. That produced a long strategy response, and when he supplied his subject and grade the bot generated a full no-materials Arabic lesson for Primary 5, including a warm-up, vocabulary with gestures, air-writing and oral practice. This first evening accounts for 43 of his 228 messages.
+
+Eighteen days passed. He returned on 20 June by typing Menu, chose Solve a Challenge, then immediately sent Learn a Skill before the bot had finished responding, and selected course 1, Maths for Every Learner. He worked through the opening module for eight minutes across number sense, operations, measurement, geometry and reasoning. His answers to open reflection prompts were single tokens: a bare word, a stray comma and a number, the digit 1, the digit 5. The bot treated each charitably, once asking him to clarify, and continued. He then typed Menu, chose Learn a Skill again, selected Teacher Wellbeing, worked four minutes and named headaches as his stress signal, then typed Menu again. He tried Solve a Challenge twice, answering with the digits 2 and 3 rather than describing a problem, which the bot read as noise management then low participation. He mistyped a menu selection, was routed to the toolkit, chose an energy shifter for pupils, and was asked which type. He never answered.
+
+Twenty-two minutes later he asked, in Arabic, what ablution means. From that point the product changed use entirely. Across the next six weeks and thirteen sessions he never opened a course, a menu or a challenge again. He used it as a bilingual reference desk: Hausa-to-Arabic and Arabic-to-Hausa translation of single words and short sentences, requests for lists of two-letter and three-letter English words for reading drills, and one substantial exchange on what lesson preparation means, which produced a worked Arabic-grammar lesson plan.
+
+The remainder is Islamic-studies fact-checking, mostly in Arabic and increasingly detailed: the Prophet's children and wives, hadith counts in the two main collections, the last surviving companion, the most prolific narrators, a query about a story concerning Umar, and the Qur'anic names of hellfire. Twice he asked the bot to turn an answer into a classroom activity. He closed several sessions with thanks and blessings. His last message was on 2 August. A bot nudge on 6 August urging him to take one small step in a course went unanswered.
+
+## What the event record says
+
+The event record captures eight events and disagrees with the conversation in three ways.
+
+The two course starts it logs, maths and wellbeing, are correct and correctly timed. But session-level metadata labels session 3 as module progression in **Reading**, module 1. He never selected Reading. Sessions 1, 2 and 4 also carry Reading as `which_course`, and session 1 carries Classroom. All the message-level legacy course flags are zero, so `which_course` is being populated from somewhere that does not match what he chose.
+
+`has_completion` fires TRUE on a bot message in the wellbeing module that asks when a one-minute reset would help — a mid-module question, not a completion. He completed nothing.
+
+The onboarding events record gender as male with 0.99 confidence, materials as very limited, learner level as needs-extra-help. Grade level and class size are logged as detected-but-unvalued. The record therefore does not show that his grade-level answer was a repeat of his gender answer, or that his real grade landed in the class-size slot. A downstream reader would see three usable attributes and two blanks, not a broken sequence.
+
+Nothing in the event record represents the thirteen sessions of Q&A that make up most of his history. The toolkit branch he entered and abandoned is not logged either.
+
+## What is ambiguous
+
+Whether the courses failed him or he was never after courses. Two readings fit. He entered three menu paths in twenty-eight minutes and left each within minutes, which is consistent with the offer not matching what he wanted. Equally, his single-token answers to reflection prompts are consistent with him reading every bot question as a numbered menu, in which case the abandonment is a reply-format failure rather than a content one. The record cannot separate these.
+
+Whether the religious questions are professional or personal. He teaches Arabic and Islamic content is plausibly his syllabus, and twice he explicitly asked for a pupil activity. But most queries have no classroom framing at all and read as personal curiosity. Both readings fit.
+
+Whether the digits he sent were menu-reflex, typos or real answers. He answered a question about comparing lengths with the digit 1, and the bot glossed it as using one object. That gloss may be entirely invented.
+
+Whether the ending is an ending. He stopped after a satisfied exchange, not a frustrated one. Silence from 2 August could be term timing, airtime, handset, or loss of interest.
+
+## What an interviewer should ask
+
+What did he think the menu was offering, and what he expected a course to consist of before he opened one.
+
+When he replied with a single digit to an open question, what he understood the bot to be asking for.
+
+Whether the Arabic and Islamic-knowledge questions were for his lessons, for himself, or both, and whether he would have asked them if the bot had presented itself as a religious-knowledge tool rather than a teaching one.
+
+Whether he ever used the Arabic no-materials lesson plan from the first evening in an actual class, and what happened.
+
+## Doesn't fit
+
+The setup failure is unusual: he answered the second question with the answer to the first and the third with the answer to the second, an off-by-one pattern the bot never noticed. He then had a fully successful first session anyway. The onboarding data is wrong, the experience was not.
+
+He is also the rare case where the product's least-designed surface carried almost all the value. Eleven of seventeen sessions are free-text Q&A in Arabic and Hausa with no course, no menu and no structure, and those are the sessions where he stayed longest and thanked the bot.
+
+**Safeguarding flag:** none.

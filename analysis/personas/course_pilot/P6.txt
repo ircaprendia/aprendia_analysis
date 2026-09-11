@@ -1,0 +1,59 @@
+# Story P6
+
+**Who:** Female primary teacher, Nigeria, Scale-up group. Reported a Primary 5 class of 50 students, very limited materials (board and voice only), and many students needing extra help. Seven weeks later, asked the same questions again, she reported Grade 5, 45 students, very limited materials, and — after five rejected attempts — most students learning quickly.
+
+**Span:** 19 May to 9 July 2026. Twelve sessions, 97 messages, of which 32 came from her. Six of the twelve sessions are unanswered bot outreach. Clustered as an occasional user.
+
+## What happened
+
+She opened the conversation herself on a Monday morning with a greeting and worked through the entire setup in ten minutes without a single misstep. She confirmed she was ready, accepted the AI disclosure twice — once by typing that she understood, once by typing yes, apparently because the bot's acknowledgement did not arrive — and answered all five profile questions cleanly, using the numbered options where numbered options were offered. The bot repeated its "five questions" preamble twice at this point, four seconds apart. She did not react to the duplication.
+
+Offered three routes, she picked the first, a guided course. The bot then listed four courses. The first entry was labelled Teacher Wellbeing but carried a description about children's reading growth. She left the conversation there and came back nearly eight hours later, replying with a single word naming the wellbeing course. The bot confirmed the choice, personalised the opening to her class of 50 and her limited materials, and delivered Module 1 on stress and wellbeing across four messages ending in a reflection question about her own stress signals. She never answered it.
+
+Two days later she returned with an unrelated content question: she asked about types of nouns. The bot answered with a short Primary 5-ready explanation of four noun types, then steered her back to the wellbeing module. She did not reply.
+
+From that point the record is a sequence of bot pushes and failed re-entries. On 29 May the bot announced it had been updated and offered three new numbered routes. The next morning she replied with the number one, twice. The bot did not route her anywhere; it replayed its opening welcome from scratch, twice over, including two empty outgoing messages. On 9 June and 16 June it pushed again. On 16 June she replied with the number one and was told her answer was not a valid option, then restarted through the welcome and the AI disclosure a second time, reaching the profile questionnaire again before the session ended.
+
+On 23 June the bot offered three specific classroom problems to choose from. She replied with the number one — noise — and was again told it was not a valid option and dropped into the profile questionnaire. She answered gender, grade and class size, then hit a wall: the fifth question rejected her numbered answers five consecutive times. She tried 1, 3, 2, 4 and 2 before typing the option out in words, which the bot accepted, recording her as teaching fast learners. It then offered to resume wellbeing, switch topic, or change course. She did not reply.
+
+The bot pushed twice more, on 2 and 9 July. Nothing came back. The record ends there, not with a stated exit.
+
+## What the event record says
+
+The structured data and the conversation disagree in four places.
+
+First, the June onboarding produced no events at all. All six recorded events come from 19 May. Her second set of profile answers — a different class size and a contradictory learner-level answer — is invisible to the event record, so the schema carries only her first profile.
+
+Second, `course_selected` is FALSE in every one of the twelve session rows, and every course flag in her contact record is zero, yet the event schema correctly logs a wellbeing course start on 19 May. The two tables contradict each other on the one substantive thing she did.
+
+Third, `which_course` at session level reads Reading for the opening session and Classroom for eight others, including four sessions with zero incoming messages. The one session where she actually chose a course carries no course label. This looks like keyword matching over bot text rather than user action, and it is wrong in every instance here.
+
+Fourth, `asked_question` is TRUE for all six unanswered outreach sessions, where she sent nothing at all, and FALSE for the session where she genuinely asked a question about nouns. That is inverted.
+
+`n_module_sessions` of 1 and `ever_completed_quiz` of FALSE match the conversation. No quiz was ever offered to her.
+
+## What is ambiguous
+
+Whether she disengaged or was locked out. From 30 May onward her inbound messages are almost entirely a bare number one, and the bot rejected it every time. Two readings fit. She may have been tapping or typing the first listed option in good faith and giving up when nothing worked. Or the number one may have been arriving stripped of the interactive context the bot expected, a delivery-layer fault invisible in this log. The record cannot separate these.
+
+Whether the 29 May update wiped her profile. She was returned to first-contact onboarding twice after that message, with the full AI disclosure repeated. That is consistent with a reset, and equally consistent with an intent-matching failure that defaults to onboarding.
+
+Whether her learner-level answer changed. On 19 May she said many students need extra help; on 23 June the accepted answer was that most learn quickly. Given that the bot had just rejected five numbered attempts, it is unclear whether the second answer reflects a revised judgement, a different class, or an attempt to say anything that would be accepted.
+
+Whether the eight-hour gap between seeing the course list and choosing was hesitation or simply the school day.
+
+## What an interviewer should ask
+
+What did she see on her phone when she replied with a number, and what did she expect to happen? This is the crux, and the log cannot show it.
+
+Did she notice that the wellbeing course was described with reading content, and did that affect what she thought she was choosing?
+
+Why did the wellbeing reflection question go unanswered — was it too personal, too open-ended, badly timed, or simply missed?
+
+What did she want from the tool on the day she asked about nouns, and does she consider that the same activity as taking a course?
+
+## Doesn't fit
+
+Her opening does not match her ending, and the break is unusually clean. She completed a ten-minute setup flawlessly, chose a course, and started a module — behaviour of an engaged user. Every subsequent attempt failed at the same point, on the same input, over six weeks. She kept coming back after being rejected, four separate times, which is not typical drop-off behaviour. This reads less like a teacher losing interest and more like a teacher repeatedly failing to get through a door, but the record cannot confirm that.
+
+**Safeguarding flag:** none

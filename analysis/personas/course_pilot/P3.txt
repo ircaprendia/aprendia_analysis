@@ -1,0 +1,59 @@
+# Story P3
+
+**Who:** Female primary teacher in Nigeria (Scale-up group). At onboarding she reported teaching Primary 5 and 6, with 30 in the Primary 5 class and 35 in Primary 6; "few materials: I sometimes have paper or simple objects"; and that most of her students "learn quickly". Students speak Hausa; the language of instruction for reading is English; she has a few textbooks. Five weeks later she described a class of 80, and later still asked for material for Primary 4 and Primary 3.
+
+**Span:** 2 June 2026 to 1 September 2026. 22 sessions, 259 messages — 102 from her, 157 from the bot. Sessions run from 13 seconds to about 96 minutes. Her own messages are short (mean length around 8 characters as recorded); the bot's are long (mean around 204).
+
+## What happened
+
+She opened with a greeting on 2 June, accepted the AI and privacy notices, and completed all five onboarding questions without a stumble. Offered three routes — learn a skill, solve a challenge, use the classroom toolkit — she chose to learn a skill, then typed "Reading" against a numbered list of four courses. The bot accepted the free-text answer and started Building Strong Readers. Three course-personalisation questions followed, also answered cleanly. The first friction came at the end: asked whether she was ready to continue into Module 1, she replied with two words that did not answer the question, and the bot asked her to disambiguate between two readings of them. She did not reply that day. Onboarding took 25 minutes and 37 messages.
+
+She returned 27 days later, on 29 June, and answered the pending disambiguation. Over that day's two sessions she worked through all five steps of Module 1, asked one substantive question mid-module (which materials the sound activities required), took the recap, and completed the three-question quiz. Two of the three quiz items were open-ended and she answered both; on the third she initially replied to the bot's feedback rather than to the question, and the bot re-asked it. She then chose a short break over continuing.
+
+Module 2 began on 3 July and unravelled slowly. She returned, said continue, and moved through the first three strategies — but her replies shrank to "Okay", "What next", and single greetings, and on 6 July the bot delivered strategy content in response to a bare "Yes". In that same session she typed a first name; the bot issued its personal-information warning and thereafter addressed her by a Hausa honorific for a female teacher in almost every message. Immediately after, she raised the first of her own problems: teaching verbs to a class of 80. She restated it three times in a row, twice prefaced with a statement about how she was feeling. Each time the bot produced a different verb routine tuned to the stated mood. Module 2's fifth strategy was delivered but its recap and quiz were never taken. No module content appears again in the record.
+
+From 6 July onward the bot functioned as a general question-answering service, and the subject range widened well past reading. She asked about exam methods for large classes, what to do when students do not understand, teaching English broadly, letter-writing models, primary and secondary colours and which subject they belong to, red blood cells, weather, clouds, plurals of five specific words, the meanings of "building" and "boiling" (both typed with spelling errors the bot corrected), odd numbers from 61 to 100, and the word "agricultural". Several requests are single-word definitions rather than pedagogy. The grade level attached to these requests moves between Primary 3, 4, 5 and 6.
+
+A recurring pattern in the last two months: she asks for a lesson plan and gets no reply. It happens on 31 July, twice on 1 August, and three times in a row on 31 August. The record simply stops after the bot's greeting on 1 September.
+
+## What the event record says
+
+The event record and the conversation disagree in several places.
+
+The contact-level record is the worst offender. `select_course`, `select_reading`, `given_options` and all fourteen module-start flags are 0, despite the conversation showing an explicit course selection, Module 1 worked start to finish, and Module 2 opened. Only `ever_completed_quiz` = 1 survives. Anyone reading the contact table alone would classify this teacher as never having started a course.
+
+The event schema does better and captures `course_start` = reading, one `module_complete`, and two `quiz_interaction` rows. But `class_size_reported` has a null value: she answered with two class sizes in one sentence and the detector produced nothing rather than either number. That her real working figure of 80 appears only in free text, five weeks later, is invisible to the schema entirely.
+
+`learner_level_reported` = "mostly_advanced" is a faithful reading of what she selected, and it sits oddly against everything she later describes.
+
+Four `quiz_content_generated` events fire in sessions 13, 16 and 20. These are not course quizzes. They are quiz questions and a worksheet the bot generated for her to use with her pupils. The schema does not distinguish assessment of the teacher from teaching material produced for her, and the volume of the latter is the main thing this record contains.
+
+Session typing has two problems. Session 2, which is Module 1 delivered step by step, is labelled "General engagement" and carries no module number. And `which_course` reads "Classroom" for eight later sessions in which no classroom-management course was ever selected or offered — apparently inferred from content rather than from any selection event.
+
+## What is ambiguous
+
+The class size cannot be resolved. Onboarding gives 30 and 35; from 6 July she consistently says 80. It could be a different class, a merged class, a change of posting, a term change, or an onboarding answer given carelessly. All fit.
+
+Whether Module 2 was abandoned or displaced is genuinely unclear. Her own questions arrive in the same session that Module 2's last strategy is delivered, and the bot never re-offers the module afterwards. Either she lost interest in the course, or the bot's own topic-following behaviour buried it. The record cannot separate these.
+
+The three consecutive restatements of the verb problem on 6 July, each with a different emotional preface, admit at least two readings: she was dissatisfied with the answers and re-asking, or she was adding context she thought would improve them. Nothing in the log distinguishes them.
+
+The unanswered lesson-plan requests could be a bot failure, a connectivity failure, or messages sent and answered outside the captured window. That she repeated the same request three times on 31 August is consistent with her not receiving anything.
+
+The spelling errors ("builing", "boilling", "old number" for odd numbers) are consistent with typing speed, with phone keyboard difficulty, or with the word being unfamiliar. The bot corrected each silently and moved on.
+
+## What an interviewer should ask
+
+How many students does she actually teach, and what changed between 2 June and 6 July? The record holds two incompatible answers and no bridge.
+
+What did she do with any of this in her classroom? The record contains dozens of activities the bot produced and not one report of one being used. Every "thanks" is ambiguous.
+
+Was she looking for teacher training or for subject knowledge? By August she was asking what "boiling" means and for a list of odd numbers — requests about content she is due to teach, not about how to teach it. Did the course feel like the wrong product, or did the course simply become inconvenient?
+
+What happened on the days she asked for a lesson plan and nothing came back? Did she see a reply that the log does not hold, or did the bot go silent on her six times?
+
+## Doesn't fit
+
+The shape of use here does not match "engaged learner" or "churned user", and the clustering label ("Occasional users" within the "Power users" group) sits awkwardly on it. She is a persistent, three-month, 22-session user who abandoned the course within four weeks and then used the product as a general-purpose reference desk across at least four subjects and four grade levels. Her question load is heaviest in the period after she stopped learning. The dictionary-style questions in particular — what a word means, what the plural is, which numbers are odd — resemble a teacher preparing tomorrow's lesson far more than a teacher taking a course, and the product has no category for that.
+
+**Safeguarding flag:** none. She twice reported being unwell or unhappy before a lesson; the bot responded with lower-energy teaching routines and an offer of a wellbeing tip. Nothing in the record indicates risk to her or to a child.

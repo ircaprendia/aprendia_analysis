@@ -1,0 +1,91 @@
+section,metric,value,note
+meta,claim_id,Q-074,""
+meta,test_class,bespoke (methodology 6a step 4) - LOWER evidentiary class,""
+meta,spec_source,phase5_specs.csv row Q-074,""
+meta,amendment,clean post-window shortened from 5 Apr - 3 May 2026 to 6 Apr - 26 Apr 2026,""
+meta,amendment_reason,"cutover_dating.md: wellbeing_moment_delivered first appears 27 Apr 2026, so a window to 3 May puts six days of a different product inside the after-period",""
+meta,pre_window,2026-02-09 to 2026-04-05 (8 weeks),""
+meta,post_window_clean,2026-04-06 to 2026-04-26 (3 weeks),""
+meta,post_window_extended,2026-04-06 to 2026-08-31 (confounded),""
+meta,outcome,"teacher-initiated sessions (start_direction == Incoming) per contact per week, zero-filled",""
+meta,broadcast_identification,opener text 'Hi again!' on start_direction == Outgoing; started_with_reminder NEVER used (RM-2),""
+meta,run_date,2026-09-04,""
+instrument,campaign_sends_total,5947,"opener-text identification, whole corpus"
+instrument,campaign_send_days,171,expected 171 per QF-056
+instrument,campaign_first_send,2025-10-14,""
+instrument,campaign_last_send,2026-04-05,cessation date
+arms,n_treated,3780,at least one 'Hi again!' send in 5 Feb - 5 Apr 2026
+arms,n_comparison,282,"teacher-initiated in window, zero sends"
+arms,campaign_coverage_pct_of_active,87.2,untestable_if clause: coverage near-total would sink the contrast
+arms,n_treated_no_preperiod_activity,1858,treated but never teacher-initiated in the pre-window
+panel,teacher_weeks,43965,""
+panel,pct_full_11wk_treated,97.8,""
+panel,pct_full_11wk_comparison,34.8,""
+weekly_series,comparison_2026-02-09,0.551,period=pre; teachers=98; total_sessions=54; pct_any=27.6
+weekly_series,comparison_2026-02-16,0.35,period=pre; teachers=103; total_sessions=36; pct_any=18.4
+weekly_series,comparison_2026-02-23,0.861,period=pre; teachers=187; total_sessions=161; pct_any=58.8
+weekly_series,comparison_2026-03-02,0.58,period=pre; teachers=219; total_sessions=127; pct_any=33.3
+weekly_series,comparison_2026-03-09,0.357,period=pre; teachers=235; total_sessions=84; pct_any=22.6
+weekly_series,comparison_2026-03-16,0.182,period=pre; teachers=247; total_sessions=45; pct_any=11.7
+weekly_series,comparison_2026-03-23,0.44,period=pre; teachers=268; total_sessions=118; pct_any=20.9
+weekly_series,comparison_2026-03-30,0.348,period=pre; teachers=282; total_sessions=98; pct_any=17.4
+weekly_series,comparison_2026-04-06,0.273,period=post; teachers=282; total_sessions=77; pct_any=11
+weekly_series,comparison_2026-04-13,0.17,period=post; teachers=282; total_sessions=48; pct_any=8.2
+weekly_series,comparison_2026-04-20,0.238,period=post; teachers=282; total_sessions=67; pct_any=10.6
+weekly_series,treated_2026-02-09,0.399,period=pre; teachers=3697; total_sessions=1475; pct_any=20.1
+weekly_series,treated_2026-02-16,0.259,period=pre; teachers=3763; total_sessions=974; pct_any=13.9
+weekly_series,treated_2026-02-23,0.229,period=pre; teachers=3780; total_sessions=867; pct_any=11.8
+weekly_series,treated_2026-03-02,0.175,period=pre; teachers=3780; total_sessions=662; pct_any=10.1
+weekly_series,treated_2026-03-09,0.138,period=pre; teachers=3780; total_sessions=523; pct_any=9
+weekly_series,treated_2026-03-16,0.09,period=pre; teachers=3780; total_sessions=341; pct_any=6.3
+weekly_series,treated_2026-03-23,0.113,period=pre; teachers=3780; total_sessions=427; pct_any=7.4
+weekly_series,treated_2026-03-30,0.106,period=pre; teachers=3780; total_sessions=401; pct_any=6.6
+weekly_series,treated_2026-04-06,0.085,period=post; teachers=3780; total_sessions=322; pct_any=4.6
+weekly_series,treated_2026-04-13,0.074,period=post; teachers=3780; total_sessions=281; pct_any=4.1
+weekly_series,treated_2026-04-20,0.1,period=post; teachers=3780; total_sessions=378; pct_any=5.3
+did,raw_2x2_did,0.1126,"unweighted cell means, no fixed effects"
+did,did_estimate,0.1933,sessions per teacher per week
+did,did_se_clustered,0.033,clustered on contact_id
+did,did_ci_low,0.1287,95%
+did,did_ci_high,0.258,95%
+did,did_p_value,5.05e-09,""
+did,ci_excludes_zero,yes,supports_if requires a negative estimate whose CI excludes zero
+pre_trend,week_index_-7,-0.0894,"se=0.114; ci=[-0.3128, 0.1339]; p=0.433"
+pre_trend,week_index_-6,-0.0331,"se=0.1019; ci=[-0.2327, 0.1666]; p=0.746"
+pre_trend,week_index_-5,-0.4906,"se=0.0915; ci=[-0.6699, -0.3113]; p=8.66e-08"
+pre_trend,week_index_-4,-0.2103,"se=0.0961; ci=[-0.3987, -0.0219]; p=0.0288"
+pre_trend,week_index_-3,-0.0268,"se=0.0677; ci=[-0.1594, 0.1058]; p=0.692"
+pre_trend,week_index_-2,0.1023,"se=0.0791; ci=[-0.0528, 0.2574]; p=0.196"
+pre_trend,week_index_-1,-0.1042,"se=0.073; ci=[-0.2472, 0.0388]; p=0.153"
+event_study_post,week_index_1,0.0536,"se=0.0582; ci=[-0.0605, 0.1676]; p=0.357"
+event_study_post,week_index_2,0.1456,"se=0.07; ci=[0.0084, 0.2827]; p=0.0376"
+event_study_post,week_index_3,0.1038,"se=0.0515; ci=[0.0029, 0.2048]; p=0.0439"
+pre_trend,joint_wald_stat,7.946,H0: all pre-week interactions zero
+pre_trend,joint_wald_p,1.311e-09,"p < 0.05 means pre-trends are NOT flat, which triggers untestable_if"
+pre_trend,n_individually_significant,2,of 7 pre-week interactions
+pre_trend,linear_slope_estimate,0.0579,"treated-minus-comparison change in sessions per week, pre-period"
+pre_trend,linear_slope_p,0.000145,""
+did_extended_confounded,did_estimate,0.2323,CONFOUNDED by the 5 Apr - 18 May bot transition. Not a result.
+did_extended_confounded,did_ci_low,0.1702,95%
+did_extended_confounded,did_ci_high,0.2945,95%
+heterogeneity,median_pre_sessions_treated,0,"split point, volume definition"
+heterogeneity,did_heavy,0.1086,"se=0.0361; ci=[0.0379, 0.1793]; p=0.00265; n_treated=1789; n_comparison=272"
+heterogeneity,pretrend_wald_p_heavy,9.86e-06,flat pre-trends required before reading the subgroup DiD
+heterogeneity,did_occasional,,cells too small to estimate
+heterogeneity,ddd_treated_x_heavy,0.0502,se=0.0357; p=0.159; negative means heavy users fell further when prompting stopped
+heterogeneity_cluster,did_Occasional users,0.226,se=0.033; p=8.29e-12; n_treated=3070; n_comparison=226
+heterogeneity_cluster,did_Power users,-0.0101,se=0.0947; p=0.915; n_treated=710; n_comparison=56
+balance,comparison_mean_pre_sessions,2.56,8 pre-weeks
+balance,comparison_median_pre_sessions,1,""
+balance,comparison_pct_zero_pre,3.5,""
+balance,comparison_teachers,282,""
+balance,treated_mean_pre_sessions,1.5,8 pre-weeks
+balance,treated_median_pre_sessions,0,""
+balance,treated_pct_zero_pre,52.7,""
+balance,treated_teachers,3780,""
+verdict,untestable_if_clause,"Pre-trends are not flat, so the arms were already diverging before cessation; or campaign coverage was near-total, leaving a comparison arm too small or too unlike the treated arm to support the contrast; or the bot cutover date cannot be pinned to a week",quoted from phase5_specs.csv
+verdict,pre_trends_flat,NO,joint Wald p = 1.31e-09
+verdict,comparison_arm_adequate,size yes,n = 282 against 3780 treated; campaign coverage 87.2% of the active population
+verdict,arms_alike,NO,"comparison arm is defined on having been active; the treated arm is not, so the imbalance is structural to the spec's own arm definitions"
+verdict,panel_entry_imbalance,63.1,percentage-point gap in the share of each arm observed for all 11 weeks
+verdict,VERDICT,untestable,"evaluated against the pre-registered clauses, untestable_if checked first"
