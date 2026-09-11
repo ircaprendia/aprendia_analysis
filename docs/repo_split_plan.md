@@ -42,7 +42,24 @@ Two private repositories under the `ircaprendia` organisation, each with fresh h
 
 **Organisation, not personal account.** This is separate from the public/private question and more urgent than it. The problem with `felipeazul/irc_aprendia` was never that it was private; it was that IRC work product containing teacher data sat under an individual's account, unreachable by anyone else. Both new repositories go to `ircaprendia`.
 
-**The public repository is parked, not maintained.** `ircaprendia/data_pipeline` stays as published at `b9e0e7c` — a snapshot, explicitly frozen. We stop hand-applying fixes to it. Whether the pipeline becomes public is deferred; when it is decided, the public repo is rebuilt from `irc_aprendia_pipeline` in one pass rather than patched twice. **Until then, accept that the mirror is stale and do not treat it as current.**
+### Naming: local keeps the `irc_` prefix, remote drops it
+
+**Decision 2026-09-11.** Local directory names and remote repository names are independent — the remote is a URL in `.git/config` — and they are deliberately different here because the two namespaces have different jobs.
+
+| Local | Remote |
+|---|---|
+| `~/Documents/RStudio/irc_aprendia_pipeline` | `ircaprendia/aprendia_pipeline` |
+| `~/Documents/RStudio/irc_aprendia_analysis` | `ircaprendia/aprendia_analysis` |
+
+Locally the prefix is a filing device. `~/Documents/RStudio/` is a flat folder holding IRC work beside personal projects, so `irc_` groups them and signals which hat a directory belongs to. Remotely the organisation already supplies that, so `ircaprendia/irc_aprendia_pipeline` says IRC twice; the org's existing `data_pipeline` had already set the unprefixed convention.
+
+**Rejected: bare `pipeline` and `analysis`.** GitHub always shows the org alongside the name, but `git clone` does not — it creates a directory named after the repository. Anyone the repo is shared with ends up with a folder called `pipeline` beside their other work, and the name carries no meaning in a Slack paste, a Jira link, or a list spanning organisations. Sharing is the case that argues *against* generic names, not for them.
+
+When creating the remotes, do not add a README, `.gitignore` or licence. Any of those creates an initial commit and the first push is then rejected as non-fast-forward.
+
+**The public repository is parked, not maintained.** `ircaprendia/data_pipeline` stays as published at `b9e0e7c` — a snapshot, explicitly frozen. We stop hand-applying fixes to it. Whether the pipeline becomes public is deferred; when it is decided, the public repo is rebuilt from `aprendia_pipeline` in one pass rather than patched twice. **Until then, accept that the mirror is stale and do not treat it as current.**
+
+This leaves two pipeline-shaped repositories in the same organisation, which will mislead a visitor. **Owed: a line at the top of `data_pipeline`'s README** saying it is a frozen public snapshot at `b9e0e7c`, that `aprendia_pipeline` is the private source of truth, and that this one will be rebuilt from it rather than updated in place.
 
 ## The splitting principle
 
@@ -175,6 +192,46 @@ Each step completes before the next begins. Philip is doing this by hand; `scrip
 10. **Rename `irc_aprendia` to `irc_aprendia_retired`** and add a `RETIRED.md` at its root recording what it was, the date, what replaced it, and that its history contains PII and must never be pushed. The remote stays configured in `.git/config` until the next step, so that warning is load-bearing.
 11. **Remove the old remote.** Delete `felipeazul/irc_aprendia` from GitHub. This is the step that resolves the PII exposure, it is irreversible, and it happens last, only after both replacements are verified.
 
+## Execution record
+
+**Copy stage completed 2026-09-11**, via `scripts/split_repos.sh` into the two empty local directories. Both sides verified by checking specific paths rather than listing, because the sandbox permits reading known files in those directories but not enumerating them. Pipeline has `app.R`, `functions/`, the configs, the country stages, the `01`–`06` event-schema sequence and the prompts, and does not have `working_log.md`, `analysis/` or the design docs; analysis is the mirror image. Both `onboarding_schema/` slots created.
+
+Also placed by hand: `.Rproj` in each, `.Renviron` in each (the analysis one carrying `aprendia_pipeline_path` as well), `config/local_identifiers.R` copied into the pipeline repo without being read, and `data/nigeria`, `data/ecuador`, `data/niger` created.
+
+**Two faults found and fixed during the copy. Both are the drift-and-exposure failures this plan exists to prevent, which is worth recording.**
+
+**Three files landed in both repositories.** `research/` and `docs/` were copied wholesale to analysis while three of their files were also copied into pipeline under new names, so `aprendia_codebook_v1.md`, `bot_flow_reference.md` and `aprendia_palette_guide.md` existed twice. Byte-identical at the time, so nothing was lost, but two copies of the codebook is exactly how `data_pipeline` began drifting. The analysis copies were deleted after confirming each was identical to both the pipeline copy and the source. The script now uses `rsync --exclude` for those two directories, so a re-run never creates them and the script stays copy-only.
+
+**The analysis repository briefly held raw message threads with no `.gitignore` rule covering them.** The script's `.gitignore` was written before the gold-standard files were identified as sensitive, and it copies `gold_standard/` wholesale — so `gold_sample_sessions.csv` (506 KB), `gold_label_tool.html` (508 KB, message text embedded in the page) and `gold_answer_key.csv` (51 contact_ids) sat unignored, along with `pilot_sample.csv` (14 contact_ids). The rules added to the source repository would not have matched anyway, because the script flattens `ai_led_analysis/event_schema/` to `event_schema/`. Rules added at the correct flattened paths in both the repository and the script. `build_gold_sample.R` and the labelling guide remain tracked, correctly.
+
+**Gitignore rules confirmed working 2026-09-11.** The first pipeline commit (`8620d9b`, 62 files) contains no `.Renviron`, no `config/local_identifiers.R` and no `data/`, and the pre-commit grep printed nothing. Run the equivalent check in the analysis repo before its first commit, where the stakes are higher:
+
+```
+git status --porcelain | grep -E "gold_sample_sessions|gold_label_tool|gold_answer_key|pilot_sample|key\.csv|\.Renviron|local_identifiers"
+```
+
+**`aprendia_pipeline` pushed 2026-09-11**, 78 objects, 189 KiB.
+
+**Verification passed 2026-09-11. The split is sound.** A full pipeline pass ran from `irc_aprendia_pipeline` across all three countries, and reproduced the previous repository's output rather than merely completing:
+
+- The session-classification cache returned **57,081 hits and 3 misses** at version v2.3. 57,081 is exactly the prior session count, so every previously-classified session matched on both key and content hash.
+- The session-type distribution reproduced exactly, `General engagement` at 17,267.
+- k = 2 held in all three fits (overall, Pilot, Scale-up), labels assigning consistently to Power and Occasional users, and 4,638 + 1,574 reconciling to the 6,212 contact count.
+- Nigeria came out at 6,212 contacts and 57,084 sessions against a reference of 6,211 and 57,081. The difference is the repository CSV having moved on, not the split.
+- Ecuador (254 contacts, 1,850 sessions) and Niger (139 contacts, 1,617 sessions) both completed and wrote all five aggregates.
+
+**Three faults the verification run exposed, all pre-existing.** None were caused by the split; the split surfaced them.
+
+`scripts/update_repository.R` had been filed to the analysis repo, but it is pipeline step minus one — `run_all.R` sources it at line 7 and `00_load_raw_data.R` depends on its output. `run_all.R` was therefore broken in the pipeline repo. Moved, and the manifest corrected.
+
+The session-classification cache still carried the pre-rename column `course_selected`, while the code expected `course_selected_legacy` after the 8 September Phase 2 rename. The rename had never migrated the cache, so anyone running `03_classify` after that date would have hit the same opaque `all_of()` error. Fixed as a header-only rename, verified by checksum against the data body, preserving 154,780 usable v2.3 rows. **Owed: a guard that fails clearly when cache column names diverge from `classifier_output_cols`.** The cache has a locked *type* spec for exactly this reason but nothing checks its *names*.
+
+Ecuador and Niger dashboards never created `processed_data_path` before writing to it, unlike Nigeria at `03_classify.R:72`. They only passed here because the directories had been made by hand. `dir.create` added to both.
+
+**And one fault of my own, recorded because it is the exact failure this plan exists to prevent.** For two hours after the copy I continued editing `docs/repo_split_plan.md` in the *retired* repo while its canonical copy in the analysis repo fell 759 words behind, losing the naming decision and this execution record. Caught by comparison, resolved by copying forward. The lesson is not "be careful" but that **the moment a file has two homes, the stale one will be edited** — which is why the three duplicated reference files were removed rather than left in sync by discipline.
+
+**One snag worth recording, because it will recur on the analysis repo.** The first push failed with `remote: Repository not found` despite the repository existing at the stated URL. GitHub returns "not found" rather than "permission denied" for private repositories the credential cannot see, so the error does not distinguish a wrong name from missing access. The cause was the latter: the `ircaprendia` organisation grants no automatic access to new private repositories, so `felipeazul` had to be added under **Settings → Collaborators and teams**. `data_pipeline` had masked this by being public. Note also that SSH would not have helped — it bypasses token *scope* limits, not repository *access*. Grant access on `aprendia_analysis` before attempting its push.
+
 ## What could go wrong
 
 **The pipeline fails to run from the new location and the failure is subtle.** Step 4 exists for this, and it must be a full pass rather than a smoke test. The likely culprits are hard-coded relative paths, which is why verification precedes any push.
@@ -184,6 +241,22 @@ Each step completes before the next begins. Philip is doing this by hand; `scrip
 **Committing `analysis/` exposes something.** The exclusion list is a judgement made from file names and a sample of contents, not an exhaustive audit. The personas folder and the questions repository CSV should be read for identifiers directly before step 5.
 
 **The split increases friction for cross-repo work.** Real, and worth naming. Analysis that touches pipeline code now spans two repositories and two commits. The compensation is that the code has one home instead of two.
+
+## Outstanding at the point of parking, 2026-09-11
+
+Parked to start the onboarding schema. The split itself is verified and both repositories are live; everything below is finishing work.
+
+**Uncommitted in the pipeline repo — nine paths.** `scripts/update_repository.R` (untracked, and `run_all.R` needs it), the two `dir.create` additions, the synthetic-ID fix in `event_schema_fixed_strings.md`, and `code_reference.md`, `pipeline.md`, `README.md`, `LICENSE`, `NOTICE` copied from the public repo.
+
+**The three carried-over docs describe the wrong repository.** They were written for the public repo's 37 files; this one has 67. **Twelve scripts are undocumented**, including the whole event-schema build sequence and `update_repository.R`, which is step one of the ETL. `code_reference.md` mentions none of them. This matters more than its size suggests — it is the document you would point someone at if they asked to see the ETL.
+
+**Today's cluster fit is unlogged.** `cluster_assignments.csv` still holds 24,844 rows across two model versions; the 11 September fit exists nowhere. Needs `cluster_assignment_append.R` with a new version string. Worth doing because the feature set was unchanged and only one contact was added, so any movement in assignments is instability worth knowing about.
+
+**A guard is owed on the classification cache**, failing clearly when its column names diverge from `classifier_output_cols`. The locked type spec already guards against type drift; nothing guards names, which is why the Phase 2 rename produced an opaque `all_of()` error.
+
+**Bookkeeping:** Claude Code memory stores copied into both new project paths; `CLAUDE.md` rewritten per repo, with the pipeline one describing both since an added directory's `CLAUDE.md` may not load; `reminder_recompute.R` pointed at `aprendia_pipeline_path`; a note at the top of `data_pipeline`'s README marking it a frozen snapshot; annotated tags marking the split state in both repos; a 25 MB cache `.bak` to delete.
+
+**One finding to chase:** the pipeline warns that 213 contact_ids appear in more than one country, against 51 recorded in June as genuine dual users. A fourfold rise, unexplained.
 
 ## Two decisions still open
 
