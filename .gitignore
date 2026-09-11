@@ -1,4 +1,8 @@
-# Data — never commit
+# Data — never commit.
+# 'data/' alone does not match a SYMLINK named data — git treats that as a file, not a
+# directory — and the link into the pipeline repo was committed once because of it.
+# The anchored '/data' catches both.
+/data
 data/
 data_raw/
 outputs/
