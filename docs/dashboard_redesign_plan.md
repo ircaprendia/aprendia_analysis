@@ -44,6 +44,8 @@ The chart itself is sound and its caption is good — it states the conditioning
 
 ### 5. The trajectory chart is unfiltered and its y-axis is mostly the bot — added 2026-09-10
 
+**Parked and contested, 2026-09-11 (Philip).** "If it's an error — and I'm not convinced — it's been present for ever." Recorded as a disagreement rather than a finding, because the two halves of the claim have different standing. That `agg_user_traj` reads `clean_message_data` directly while every other aggregate builds from `active_messages` is verifiable in the code. That `message_num` counts both directions rests on my reading of `add_message_sequencing()`, which I asserted without checking, and whether that makes the chart *wrong* depends on what its axis actually claims — a labelling question I did not examine. Do not act on this until both parts are verified.
+
 Two faults in one panel, found while checking whether "active user" counts a contact who received a message and never replied. It does not, for the headline figures — but this chart is the exception.
 
 **It has no active filter.** `agg_user_traj` reads `clean_message_data` directly (`nigeria/05_dashboard.R:188`, and identically `ecuador/`, `niger/` at line 160), unlike every other aggregate in those scripts, which build from `active_messages` (session must contain at least one teacher message) or `active_sessions` (`in_msgs_per_session > 0`).
