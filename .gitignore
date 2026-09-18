@@ -19,6 +19,16 @@ event_schema/gold_standard/gold_label_tool.html
 event_schema/gold_standard/gold_answer_key.csv
 qual_quant_synthesis/pilot_sample.csv
 
+# onboarding_schema per-agent results and the long dataset — same sensitivity
+# as the gold-standard files above: quoted_text/possible_bot_bug fields embed
+# verbatim message content, and several rows carry flagged PII (names, an
+# ID-number fragment, safeguarding quotes). Added 2026-09-18 after this
+# whole directory was found untracked-but-not-ignored — a gap, not a
+# deliberate choice, since it postdates the last time this file was written.
+onboarding_schema/production/results/
+onboarding_schema/production/onboarding_attempts.csv
+onboarding_schema/production/onboarding_answers.csv
+
 # Other people's deliverables and binary duplicates — held in Dropbox
 *.docx
 *.xlsx
@@ -26,6 +36,9 @@ qual_quant_synthesis/pilot_sample.csv
 
 # Annotated conversation output — contains teacher message content
 data/annotation/
+
+# Safeguarding write-ups — contain verbatim quotes and contact identifiers. Local only.
+safeguarding/
 
 # Local paths
 .Renviron
