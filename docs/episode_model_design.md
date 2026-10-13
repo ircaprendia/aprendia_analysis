@@ -113,6 +113,15 @@ Whether an episode's boundary may be revised when a detector improves, and if so
 
 And the scope question: onboarding first, or onboarding and courses together. Onboarding alone is the tractable case, because its boundaries are scripted gate prompts rather than personalised content, and it is where the evidence already sits.
 
+## Progress note (2026-09-14)
+
+`episode_start` (onboarding only) is built and validated: `onboarding_schema/checks/episode_start_detection.R`. Fixed-string match on the bot's own scripted opener, classified into `confirmed` / `unconfirmed` / `wrong_match_boilerplate` / `not_new_episode` after several rounds of direct message-log validation (not just code review). Precision is high and specifically checked; recall is known-incomplete — the opener's lead-in sentence appears to be dynamically woven into whatever the teacher was just discussing (topic-specific segues into the same underlying question set), which a fixed-string approach structurally cannot fully catch. The retry-vs-restart boundary (open decision #2 above) has an empirical answer for onboarding specifically: a 60-minute gap cleanly separates same-episode retries from genuine restarts, checked against the actual gap distribution rather than assumed.
+
+**`episode_ended` — not yet built, captured here so the idea isn't lost.** Two candidate definitions, in order of cost:
+1. **Implicit** — an episode ends the moment the *next* episode_start fires for that contact. Free once `episode_start` exists; needs no new detection work.
+2. **Explicit** — a fixed-string match on the bot's own completion message (sent once all questions are answered), the same detection approach as start, requiring its own precision/recall validation pass.
+Likely worth having both: (1) as the default/fallback, (2) as a stronger `boundary_method` when it fires. Decide once onboarding-episode work resumes.
+
 ## Relationship to work already in flight
 
 The onboarding schema spec, not yet written, should be drafted *as* an episode table rather than as a per-contact profile with a repeat counter bolted on. That is a change of starting point, not a change of plan — the two-table design already sketched (long events, derived wide view) is the same idea arrived at less generally.

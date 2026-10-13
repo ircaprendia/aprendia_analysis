@@ -123,3 +123,52 @@ If the redesign takes one thing from it, take the cohort framing. It structurall
 The card set is not designed here — that is the redesign's job. What is settled is the form. Candidates worth considering are the ones the reference makes easy to state honestly: share of registered teachers active in their first week, share reaching a first course start, share reaching a first quiz, and month-one active base. Each of those can fall when teachers leave, which is the property the current sessions-per-active-user tile lacks.
 
 Targets are the open question, and they are not ours to invent. Every figure on the reference carries one, and a card without a target is a number the reader still cannot judge. Where no target exists, say so on the card rather than omitting the line.
+
+## Design option: three box rows, onboarding included — 2026-09-15
+
+**Not a decision.** A concrete option, sized against the code that exists today, so the redesign's "card set" question has a starting shape rather than a blank page.
+
+**The shape is three rows, not one.** Top-line scalars (what exists now, `functions/dashboard_module.R:119-143`), a usage/retention row in the reference's cohort shape, and a new onboarding row. Each row is its own `layout_columns()` call, so widths can differ row to row without disturbing the others.
+
+**Row 1 — top-line.** Three boxes ship today at `col_widths = c(4,4,4)`: total users, avg active users past 4 weeks, avg sessions past 4 weeks. A fourth slot has been floated (new users past week) but not filled. Recommend an activation rate — share of newly-registered contacts who ever cross into active — as the fourth box, because it is the one figure in the row that can fall when teachers leave; the other three are headcounts or a survivorship-blind average (the fault this document already names at line 69). It needs a target, which per the rule above must either be sourced or the card must say none exists yet.
+
+**Row 2 — usage/retention.** Day 1 users and days 2–7 users, matching the reference panel's cohort framing. A third candidate — share reaching a first course start — is on the redesign's own candidate list (line 123) but should **not** ship yet: it depends on the same fields already switched off at line 103 (`course_engagement_chart_enabled <- FALSE`) for documented unreliability (`which_course` mismatching on 17.4% of sessions). Putting that number on a headline box while its chart is disabled for known defects would repeat the survivorship mistake this document exists to prevent. Leave the slot open until the field-reliability fix lands.
+
+**Row 3 — onboarding, contact-level completion funnel.** Three boxes are fully specified now, from `onboarding_schema/production/onboarding_attempts.csv`:
+
+- Onboarded successfully — 37.2% (n=339, ±5.1pts at 95% CI)
+- Started, didn't complete — 23%
+- Never started — 40%
+
+No target exists for any of the three; the card should say so explicitly rather than carry a comparator, per the rule at line 125.
+
+A fourth box: within "started, didn't complete," the share where `possible_bot_bug` is non-blank on at least one of the contact's episodes — a bot-caused-vs-teacher-disengaged split, buildable now from the same long table with no new extraction work. This is a floor, not a causal claim: a bug can be present without being the reason the teacher stopped, so the label should read "at least X% involved a documented bot bug," not "X% caused by the bot."
+
+**Below row 3, a breakdown chart.** The zero-match extraction already classifies why onboarding never happened or stalled — `consent_gate_bypassed`, `too_few_messages`, `bypassed_via_adhoc_qa`, `stalled_at_consent`, `used_confound_feature`, `went_straight_to_course` — plus the bot-bug flag as a cross-cut. A ranked or stacked bar under the row-3 boxes extends the pattern every other row already uses (each scalar row here sits above a full-width chart card explaining it), rather than introducing a new convention.
+
+**Open before this can be built:** the row 1 and row 2 targets (not ours to invent, per line 125); whether 3-wide or 4-wide is the house convention going forward, since today's shipped row is 3-wide and this option assumes a 4th slot in two of the three rows; and the row 2 course-start box, gated on the same fix `course_engagement_chart_enabled` is waiting on.
+
+## Parked: text treatment and colour, from a BBVA Instagram reference (2026-09-15)
+
+Philip shared a BBVA Mexico ad (`Screenshot 2026-09-15 at 20.29.33.png`, repo root) with a two-tier text pattern: a small pill-boxed lead-in phrase above a large, bold, unboxed headline in the same brand colour. Different from the current flat `value_box()` title/value pairing in `functions/dashboard_module.R` — worth trying for the onboarding row (small chip "Of teachers who started onboarding," large bold "37% completed it").
+
+Also raised: applying Wada-dictionary (Sanzo Wada, *A Dictionary of Color Combinations*) greens alongside aprendIA's existing brand greens (`#3CC98A`, `#0D2B1C` in `dashboard_module.R`). Philip referenced a prior conversation picking specific Wada greens near the aprendIA palette — not found in this session or its saved memory, so nothing carried forward from it. Not decided: which Wada greens, or whether they replace or supplement the existing two hex values.
+
+Not designed, not built — parked for whenever the row-3 onboarding boxes actually get built.
+
+## Design option: journey Sankey/alluvial (All → onboarding → engagement → churn) — 2026-09-22
+
+**Not a decision.** Raised as an idea for the dashboard; recorded here before any implementation, because the idea has a real tension worth surfacing before it gets built rather than after.
+
+**The dataviz skill's own chart-selection guide doesn't cover this form at all** — checked its "job → type" table and its anti-patterns file directly; Sankey/alluvial diagrams aren't mentioned anywhere in either. Not banned, just outside that system's vocabulary. So the reasoning below is first-principles, not a skill lookup, and should be treated with correspondingly more scepticism.
+
+**The core problem: a literal `All → Onboarding → Engagement → Churn` Sankey draws the exact picture the briefing note is trying to correct.** Tonight's 400-item onboarding_schema batch (and batch 17 before it) found the dominant pattern is teachers being **sent back to onboarding's start repeatedly** (roughly 1 in 6 to 1 in 5 of all Nigeria contacts, per the batch data), and that a large share of real usage **bypasses onboarding entirely** into ad hoc, on-demand engagement (`bypassed_via_adhoc_qa`, already a named category in `row3_breakdown`). A strict left-to-right, four-stage Sankey is a directed acyclic graph by construction — it cannot show a contact going back to an earlier stage, and it visually implies onboarding is a gate everyone passes through once before engagement, which the data says is false for a meaningful share of contacts. Building the "clean funnel" chart is the same mistake the briefing note's whole argument is about.
+
+**If this is still worth building, three things have to be true of it, not skipped:**
+1. **Bypass has to be a real path, not an edge case.** At minimum a node for "engaged without completing onboarding" fed directly from "All," not routed through an "onboarding" node it never touched.
+2. **The reset pattern needs its own visible category, not a hidden loop.** Sankeys can't draw a cycle honestly. The options are: (a) a distinct outcome category — "completed, but reset ≥1×" — sitting where "completed" would otherwise be, so the reset rate is visible as a share, not folded into a green "completed" number that hides it; or (b) skip the Sankey for this specific finding and let the briefing note's prose carry it, since a rate ("1 in 6 to 1 in 5") may just be a more honest form than a flow diagram for something that isn't really a flow.
+3. **Population consistency across stages.** The onboarding outcome (Row 3) comes from `onboarding_schema`'s audit, which is a **partial, ongoing backlog** — not every contact has been read yet. Engagement and churn (Rows 1–2) come from the full message-level population, which covers everyone. Wiring both into one flow diagram risks exactly the class of bug this session already caught twice tonight (audit-pass rows and stale-extraction duplicates silently distorting a headline number) — a contact who simply hasn't been read yet would be indistinguishable from one who was read and found to have never started. Either scope the whole chart to the audited subset only (smaller, honest N, stated as such) or add an explicit "not yet audited" node rather than letting it default into "never started."
+
+**Implementation, if it proceeds:** the dashboard is 100% `ggiraph`/`girafe()` today (`functions/dash_visualisations.R`, `dashboard_v2/app.R`). `{ggalluvial}` stays inside that convention (it's a `ggplot2` extension — `geom_alluvium`/`geom_flow`), at the cost of hand-building hover tooltips since `ggiraph` has no native alluvial-interactive geom. `{networkD3}`'s `sankeyNetwork()` gives native hover/highlight for free but is a second, D3-based interaction paradigm sitting next to `girafe()`'s SVG one — a real consistency cost the redesign has otherwise avoided (one interactivity library, one palette convention). Recommend `{ggalluvial}` if this goes ahead, on consistency grounds, not because the hover experience will be as good out of the box. Colour should reuse the existing categorical assignments already validated for this dashboard (Sanzo Wada combination 281, already keyed to cluster and funnel meaning elsewhere) rather than a new hue set, per the dataviz skill's "never generate a new hue" rule.
+
+**Recommendation, stated plainly:** the honest version of this chart is buildable, but it's a genuinely different chart from "All → Onboarding → Engagement → Churn" — more nodes, an explicit reset category, an explicit bypass path, and a stated population boundary. Worth asking whether the branching, partially-already-built pieces (the Row 3 waterfall, the reset rate as a stat, the bypass category already in `row3_breakdown`) tell the same story more legibly than one combined flow diagram would, before committing to build it.

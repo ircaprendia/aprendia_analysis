@@ -697,3 +697,18 @@ Validity windows for all 23 detectors transcribed into `research/aprendia_codebo
 ### The pattern worth carrying
 
 Five times in two days, the knowledge already existed and nothing enforced it: a "KNOWN BUG" comment with its remedy written underneath; the direction guard applied ten lines from the flag that needed it; a June codebook note that the course flags are version-pinned legacy; a detector that fired once and stopped; and the survey's own monthly table masking the survivors. None were failures of understanding. **A comment enforces nothing. `stop()` does.**
+
+## 2026-10-13 — onboarding_schema: orphans reprocessed, weekly process defined
+
+- The 193 contacts ledgered 2026-09-16/17 without results were reprocessed on 2026-10-12 (269 items in all, with 25 older re-checks). Cause still unproven; not broadcast-driven (40.4% of the 193 had any broadcast message, against 38.0% of the rest).
+- Decision: the work is now a weekly intake, not a backlog. "Done as of a week" means every contact whose first message is at least 7 days before the data end has an attempt row and no re-check is due. `onboarding_schema/production/weekly_intake_status.R` prints that statement. Re-check at growth of 8 messages or 30 days, reading only new messages (not yet built). The detector reads all of the week's messages. Reliability sampling is part of the weekly check.
+- Correction: `AI_InvalidPromptError` is a relic. 338 messages, none after 2026-05-31; the "confirmed live" call confused read date with message date.
+- `NA` message text is media: 20,337 of 20,660 carry an attachment. The bot's voice-note echo stopped after February 2026.
+- `build_long_dataset.R` now falls back to an unambiguous ledger date: missing `extracted_date` fell from 7,056 to 174 rows. The 25 audit second reads (all agreed with the first pass) are in the tables as audit passes.
+- Repo: three message-text CSVs found tracked and pushed since the first commit were untracked and ignored; ignore rules added for `_BACKUP_` files, audit samples and detector pilot samples.
+
+### 2026-10-13, later — weekly rules built; what is still open
+
+Built: growth trigger 8, 30-day trigger, `read_from_message_num`, 7-day hold on both to-do lists, a dedupe that skips detector episodes an agent already extracted, `weekly_runbook.md`, convention columns in `build_long_dataset.R` (raw columns unchanged, verified), tracker reconciliation, a Bianca summary DRAFT (not sent), and an archive candidate list (nothing moved).
+
+Open: (1) Philip's go to promote the refreshed detector tables. A scratch run gave 5,038 episodes against 4,693 and would shift 44 ledger boundaries; with the dedupe and hold it yields about 109 items (about 3M tokens). Back up both tables first. (2) Today's live to-do is 22 items: 2 first reads and 20 re-checks. (3) Archive list awaiting per-group ticks. (4) Safeguarding version for Helen. (5) Detector trigger patterns for the seven known misses. The TODO_work.md update for this block could not be written (EPERM on the Dropbox file) and needs pasting by Philip.
