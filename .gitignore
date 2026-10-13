@@ -29,6 +29,31 @@ onboarding_schema/production/results/
 onboarding_schema/production/onboarding_attempts.csv
 onboarding_schema/production/onboarding_answers.csv
 
+# Added 2026-10-13 (repo review). Dated BACKUP copies of the ledgers and long
+# tables: the table copies carry verbatim quotes, and none of these is meant
+# for version control (Git history is not the restore point; these are).
+# Previously only the live files above were ignored, by exact name.
+onboarding_schema/production/*_BACKUP_*
+# Folders created 2026-10-13 when production was tidied: restore points, old
+# batch summaries (verbatim quotes, contact ids), one-off repair files, and the
+# September reliability audit. All local only.
+onboarding_schema/production/backups/
+onboarding_schema/production/batch_history/
+onboarding_schema/production/repairs/
+onboarding_schema/production/reliability_audits/
+# Former working-notes folder, archived 2026-10-13: briefing drafts quote teachers.
+archive/working_notes_2026_10/
+# Audit and detector-validation samples: contact-level reliability samples,
+# local working files.
+onboarding_schema/production/audit_*_sample_*.csv
+onboarding_schema/production/audit_agreement_*.csv
+onboarding_schema/checks/detector_validation_pilots/
+# Early (Feb 2026) session-classification review samples: carry all_messages /
+# first_message_text columns. Untracked 2026-10-13 after being found committed
+# and pushed since the first commit.
+analysis/sesion_classification/validation_samples.csv
+archive/review_sample_*.csv
+
 # Other people's deliverables and binary duplicates — held in Dropbox
 *.docx
 *.xlsx
@@ -49,3 +74,40 @@ safeguarding/
 .RDataTmp
 .Rproj.user/
 .DS_Store
+
+# Scratch areas and batch wrap-up files — raw transcript dumps and full result
+# tables (names, school names, phone-number fragments, quoted safeguarding text).
+# Found untracked-but-NOT-ignored on 2026-10-06; earlier notes said they were
+# ignored, which was wrong. 'scratch/' anchored at the root, plus the
+# onboarding_schema one, plus the per-batch wrap-up RDS files that embed results.
+/scratch/
+onboarding_schema/production/scratch/
+onboarding_schema/scratch/
+onboarding_schema/production/scratch_K16_todo.csv
+onboarding_schema/production/batch_*_wrapup_data.rds
+
+# v5.1 researcher agents: derived contact- and message-level tables and exploratory
+# scripts stay local. The dissertation.md, methods/ and reportable/*.R files remain
+# trackable. methods/ still holds verbatim teacher quotes with ids; review before
+# committing it. Added 2026-10-06.
+qual_quant_synthesis/v5_1/researchers/*/reportable/out/
+qual_quant_synthesis/v5_1/researchers/*/scratch/
+# Same class as the out/ folders above, for researchers who saved contact-level tables directly in reportable/ (young).
+qual_quant_synthesis/v5_1/researchers/*/reportable/out_*.csv
+
+# Added 2026-10-13 (pre-commit scan). Data files in onboarding_schema/production
+# that carry full contact ids (the ledgers, detector tables, to-do lists) or
+# message text and ids (episode_starts_v2.csv), and the bug tracker, which holds
+# contact ids and verbatim quote fragments. All are backed up to Box by
+# archive_to_box.R, never to GitHub. The two newest batch summaries are covered
+# by the pattern below, since they quote teachers.
+onboarding_schema/production/known_episode_extractions.csv
+onboarding_schema/production/no_start_found_extractions.csv
+onboarding_schema/production/episodes_with_end_v1.csv
+onboarding_schema/production/episode_starts_v2.csv
+onboarding_schema/production/todo_*.csv
+onboarding_schema/production/bot_bugs_escalation_tracker.md
+onboarding_schema/production/batch_summary_*.md
+# v5.1 pilot contact-level tables (one row per contact id), same class as the
+# researchers' out/ folders above.
+qual_quant_synthesis/v5_1/pilot/*/*.csv
