@@ -137,7 +137,8 @@ empty_ledger_zero <- tibble(
   contact_id = character(),
   prompt_version = character(),
   is_audit_double_code = logical(),
-  extracted_date = as.Date(character())
+  extracted_date = as.Date(character()),
+  n_msgs_at_extraction = double()
 )
 
 # explicit col_types: an empty ledger CSV round-trips with columns guessed as
@@ -155,7 +156,8 @@ ledger_col_types_zero <- cols(
   contact_id = col_character(),
   prompt_version = col_character(),
   is_audit_double_code = col_logical(),
-  extracted_date = col_date()
+  extracted_date = col_date(),
+  n_msgs_at_extraction = col_double()
 )
 
 ledger_known <- if (file.exists(ledger_known_path)) {
@@ -187,7 +189,15 @@ ledger_zero <- if (file.exists(ledger_zero_path)) {
 # forward, full stop -- a deliberate version-specific re-draw, if ever
 # wanted, should be a separate one-off script, not the default here.
 
+# 7-day wait (agreed 2026-10-12/13 from the maturation curve): nothing is drawn
+# for a first read until it is WAIT_DAYS old at the data end. For a known
+# episode the clock runs from the episode's own start, so an episode whose
+# boundaries may still move is held too. Re-checks (zero-match) are unaffected.
+WAIT_DAYS <- 7
+data_end_date <- as.Date(max(cm$time_corrected))
+
 todo_known <- episodes %>%
+  filter(as.Date(as_datetime(start_time)) <= data_end_date - WAIT_DAYS) %>%
   mutate(
     quarter = paste0(year(as_datetime(start_time)), "-Q", quarter(as_datetime(start_time))),
     stratum = paste(coalesce(generation, "unknown_generation"), quarter, sep = "_")
@@ -199,12 +209,101 @@ todo_known <- episodes %>%
     by = c("contact_id", "start_message_num", "end_message_num")
   )
 
-todo_zero <- zero_match_contacts %>%
-  select(contact_id, n_msgs, engagement_band, stratum) %>%
-  anti_join(
-    ledger_zero,
-    by = "contact_id"
+# Added 2026-10-13: skip a detector episode that an agent has ALREADY extracted
+# as a zero-match "genuine onboarding found". When the detector is refreshed it
+# picks these onboardings up with real boundaries, so the key is new to the
+# known-episode ledger even though the work is done. In a test against a fresh
+# detector run, 112 of 117 such episodes had the agent's opening message inside
+# (or within 3 messages of) the detector episode. A second onboarding by the
+# same contact lies outside that window and is still drawn.
+onboarding_attempts_path <- file.path(production_dir, "onboarding_attempts.csv")
+if (file.exists(onboarding_attempts_path)) {
+  agent_found_openings <- read_csv(
+    onboarding_attempts_path,
+    col_select = c(contact_id, source, genuinely_never_onboarded, opening_text_message_num),
+    col_types = cols(.default = "c")
+  ) %>%
+    filter(source == "no_start_found", genuinely_never_onboarded == "no") %>%
+    mutate(opening_message_num = suppressWarnings(as.numeric(opening_text_message_num))) %>%
+    filter(!is.na(opening_message_num)) %>%
+    distinct(contact_id, opening_message_num)
+
+  already_extracted <- todo_known %>%
+    inner_join(agent_found_openings, by = "contact_id", relationship = "many-to-many") %>%
+    filter(
+      opening_message_num >= start_message_num - 3,
+      opening_message_num <= coalesce(end_message_num, Inf) + 3
+    ) %>%
+    distinct(contact_id, episode_number)
+
+  cat("detector episodes skipped as already extracted by an agent:", nrow(already_extracted), "\n")
+  todo_known <- todo_known %>%
+    anti_join(already_extracted, by = c("contact_id", "episode_number"))
+}
+
+# Fixed 2026-09-23: a plain anti_join on contact_id alone meant a zero-match
+# contact was excluded FOREVER once ledgered, even if they later sent enough
+# new messages to plausibly contain a real onboarding attempt -- there was no
+# mechanism at all to notice growth in an already-ledgered contact's message
+# count (unlike the known-episode side, which re-surfaces a new episode
+# automatically since its anti-join key includes start/end message_num, not
+# just contact_id). Fix: re-draw a ledgered zero-match contact if their
+# CURRENT message count has grown by RE_CHECK_THRESHOLD or more messages
+# since their `n_msgs_at_extraction` checkpoint -- enough new activity to
+# plausibly contain a full onboarding attempt (a real attempt runs roughly
+# 10-15+ messages end to end), not just noise from one or two stray replies.
+# `n_msgs_at_extraction` was backfilled 2026-09-23 using each contact's
+# CURRENT message count as of that date (no historical count was ever
+# recorded), so this only catches growth from 2026-09-23 onward -- any drift
+# between a contact's actual extraction date and the backfill date is
+# invisible to this check, a known and accepted limitation of the backfill,
+# not a bug in the re-draw logic itself.
+# Changed 2026-10-13 (weekly intake rules agreed with Philip):
+#   - growth trigger lowered from 15 to 8 messages;
+#   - a second trigger: the last read is RE_CHECK_DAYS or more old and the
+#     contact has at least one new message;
+#   - a re-check now carries `read_from_message_num` (the message after the
+#     last checkpoint), so the agent reads only what is new. First reads carry
+#     NA and read the whole history, as before;
+#   - the ledger is reduced to one row per contact (latest read) first, because
+#     audit twin rows made a contact appear twice when both twins triggered.
+# weekly_intake_status.R applies the same rules; keep the two in step.
+RE_CHECK_THRESHOLD <- 8
+RE_CHECK_DAYS <- 30
+# WAIT_DAYS and data_end_date are defined above, before todo_known. A zero-match
+# contact whose first message is under WAIT_DAYS before the data end is held.
+
+ledger_zero_latest <- ledger_zero %>%
+  arrange(contact_id, desc(extracted_date)) %>%
+  group_by(contact_id) %>%
+  summarise(
+    n_msgs_at_extraction = max(n_msgs_at_extraction),
+    extracted_date = max(extracted_date),
+    .groups = "drop"
   )
+
+todo_zero <- zero_match_contacts %>%
+  select(contact_id, n_msgs, engagement_band, stratum, first_date) %>%
+  left_join(ledger_zero_latest, by = "contact_id") %>%
+  mutate(
+    mature = as.Date(first_date) <= data_end_date - WAIT_DAYS,
+    growth = n_msgs - n_msgs_at_extraction,
+    due_growth = !is.na(growth) & growth >= RE_CHECK_THRESHOLD,
+    due_age = !is.na(growth) & growth >= 1 & !is.na(extracted_date) &
+      extracted_date <= data_end_date - RE_CHECK_DAYS,
+    read_from_message_num = if_else(!is.na(n_msgs_at_extraction), n_msgs_at_extraction + 1, NA_real_)
+  ) %>%
+  filter((is.na(n_msgs_at_extraction) & mature) | due_growth | due_age) %>%
+  select(contact_id, n_msgs, engagement_band, stratum, read_from_message_num)
+
+n_held <- zero_match_contacts %>%
+  anti_join(ledger_zero_latest, by = "contact_id") %>%
+  filter(as.Date(first_date) > data_end_date - WAIT_DAYS) %>%
+  nrow()
+cat("zero-match contacts held under the", WAIT_DAYS, "day wait:", n_held, "\n")
+
+n_re_checks <- sum(!is.na(todo_zero$read_from_message_num))
+cat("zero-match re-checks (already ledgered, but grown >=", RE_CHECK_THRESHOLD, "messages since):", n_re_checks, "\n")
 
 cat("known-episode to-do:", nrow(todo_known), "of", nrow(episodes), "\n")
 cat("zero-match to-do:", nrow(todo_zero), "of", nrow(zero_match_contacts), "\n\n")
@@ -227,15 +326,29 @@ message_ids_for_contact <- function(cid) {
   cm_ids %>% filter(contact_id == cid) %>% pull(message_id) %>% paste(collapse = ";")
 }
 
-todo_known <- todo_known %>%
-  rowwise() %>%
-  mutate(message_ids_included = message_ids_for_window(contact_id, start_message_num, end_message_num)) %>%
-  ungroup()
+# Guard added 2026-10-13: rowwise() on a zero-row tibble calls the function with
+# zero-length arguments and crashes. The known-episode to-do is legitimately
+# empty whenever every detected episode is already ledgered (the normal weekly
+# state until the detector tables are refreshed).
+todo_known <- if (nrow(todo_known) == 0) {
+  todo_known %>% mutate(message_ids_included = character())
+} else {
+  todo_known %>%
+    rowwise() %>%
+    mutate(message_ids_included = message_ids_for_window(contact_id, start_message_num, end_message_num)) %>%
+    ungroup()
+}
 
-todo_zero <- todo_zero %>%
-  rowwise() %>%
-  mutate(message_ids_included = message_ids_for_contact(contact_id)) %>%
-  ungroup()
+# Same zero-row guard as the known-episode side (added 2026-10-13): the zero-match
+# to-do is empty whenever every eligible contact is read and no re-check is due.
+todo_zero <- if (nrow(todo_zero) == 0) {
+  todo_zero %>% mutate(message_ids_included = character())
+} else {
+  todo_zero %>%
+    rowwise() %>%
+    mutate(message_ids_included = message_ids_for_contact(contact_id)) %>%
+    ungroup()
+}
 
 # --- draw the reproducible audit sample -------------------------------------
 # a fixed fraction of each to-do list gets flagged for double-coding; the
@@ -329,6 +442,15 @@ today <- Sys.Date()
 
 todo_known_path <- file.path(production_dir, paste0("todo_known_episodes_", today, ".csv"))
 todo_zero_path <- file.path(production_dir, paste0("todo_zero_match_", today, ".csv"))
+
+# Added 2026-10-13: never overwrite a dated to-do. The to-do rows are the
+# provenance for the ledger boundaries (see launch_template.md), and a same-day
+# rerun after a batch is ledgered would replace them with an empty list. To
+# regenerate deliberately, move or rename today's files first.
+if (file.exists(todo_known_path) || file.exists(todo_zero_path)) {
+  stop("A to-do for ", today, " already exists in ", production_dir,
+       ". Not overwriting it. Move or rename it first if you mean to regenerate.")
+}
 
 write_csv(todo_known %>% mutate(prompt_version = prompt_version_known), todo_known_path)
 write_csv(todo_zero %>% mutate(prompt_version = prompt_version_zero), todo_zero_path)

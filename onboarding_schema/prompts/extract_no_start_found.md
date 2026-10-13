@@ -24,6 +24,17 @@ in their message history by the current fixed-string detector. Read their
 FULL history, sorted by message_num — NOT time_sent, which is NA for all
 incoming messages and will scramble conversation order.
 
+RE-CHECK ROWS: if your to-do row has a non-empty `read_from_message_num`,
+this contact was already read up to message_num (read_from_message_num - 1)
+and judged then. Read only the messages from read_from_message_num onward,
+using earlier messages only as context for interpreting a reply. Answer the
+same question for that new window: did genuine onboarding happen in it? Report
+message_num values exactly as usual (the real numbers, not renumbered from the
+window). If an onboarding in the new window began BEFORE read_from_message_num
+(its opening message or first questions lie earlier), read back to its opening
+message and record every answer, so the episode is complete. If
+`read_from_message_num` is empty, read the FULL history as above.
+
 YOUR PRIMARY GOAL, when genuine onboarding did happen, is to close out the
 episode by identifying the actual answer to each question — not to
 catalogue bot behavior. You have an advantage the bot itself didn't have:
@@ -255,6 +266,10 @@ need is dramatically faster under concurrent load and keeps the read
 synchronous and foreground as required. If a read still seems to hang past
 ~60-90 seconds, don't wait it out — kill it and retry with a narrower
 column selection rather than letting the harness background it silently.
+If it still hangs after that, note the specific contact_id as unresolved
+in your final report rather than stalling your whole assigned group over
+one contact — several batch-21/22 groups (2026-09-24/25) lost their entire
+run to exactly this before the instruction was made explicit here.
 
 Before writing anything to disk, create your own scratch subdirectory —
 `mkdir -p scratch/{agent_group}/` — and write EVERY scratch file (R
@@ -349,10 +364,16 @@ Two fixes, both surfaced independently by multiple agents in the same batch rath
 
 ## v1.4 (2026-09-18) — after an accidental v1.2-vs-v1.3 blind re-coding check
 
-A same-day pipeline bug (fixed separately, in `generate_extraction_todo.R`) caused ~99 already-processed zero-match contacts to be accidentally re-drawn and re-coded fresh under v1.3. Comparing the two independent reads gave an unplanned inter-rater check: 84.8% agreement (84/99), closely matching the formal 2026-09-17 audit's 84.3%. One genuine disagreement, on `CTa55ad5807989731d`, exposed a real gap: coded `consent_gate_bypassed` on 2026-09-17, but the contact's history contains one clean, properly-affirmed consent-and-onboarding early on (msg8–11), followed by three months of the bot's own session-reset bug replaying the welcome/consent boilerplate with no further access ever granted after any of those replays. The v1.2/v1.3 priority order asked "was unconsented access granted anywhere" and "was a disclosure ever shown unaffirmed" as two independent flat scans over the whole history, then combined whichever hits it found — which pairs a real access from early in the history with an unrelated unaffirmed disclosure from months later, producing a false positive.
+A same-day pipeline bug (fixed separately, in `generate_extraction_todo.R`) caused ~99 already-processed zero-match contacts to be accidentally re-drawn and re-coded fresh under v1.3. Comparing the two independent reads gave an unplanned inter-rater check: 84.8% agreement (84/99), closely matching the formal 2026-09-17 audit's 84.3%. One genuine disagreement, on `CTa55ad580…`, exposed a real gap: coded `consent_gate_bypassed` on 2026-09-17, but the contact's history contains one clean, properly-affirmed consent-and-onboarding early on (msg8–11), followed by three months of the bot's own session-reset bug replaying the welcome/consent boilerplate with no further access ever granted after any of those replays. The v1.2/v1.3 priority order asked "was unconsented access granted anywhere" and "was a disclosure ever shown unaffirmed" as two independent flat scans over the whole history, then combined whichever hits it found — which pairs a real access from early in the history with an unrelated unaffirmed disclosure from months later, producing a false positive.
 
 Added an explicit instruction under priority-order step 1: pair each course-access event to its own nearest-preceding consent exchange, rather than flat-scanning "access anywhere" and "unaffirmed disclosure anywhere" independently. One validly-affirmed consent covers the relationship going forward; a later unaffirmed replay (especially from the known session-reset bug) only counts against `consent_gate_bypassed` if a real access specifically follows that replay, not merely because it occurs somewhere later in the same history.
 
 **Recommended, not yet done**: a targeted (not blanket) re-screen of the ~250 zero-match contacts currently tagged `consent_gate_bypassed`, restricted to the subset whose transcript also contains an unambiguous prior affirmed consent — that's the specific shape at risk of this miscoding, not the category as a whole (most existing tags are textbook "no consent notice ever shown" cases, which this gap doesn't affect).
 
 **Not backfilled**, same policy as v1.2/v1.3: applies going forward only.
+
+**Post-v1.4 fix, 2026-09-25, no version bump:** added an explicit "note the contact_id as unresolved and move on" fallback to the Method section's existing hang-mitigation instruction, after batch 21 (2026-09-24) lost multiple groups — and ultimately the whole 305-item batch, to an unrelated session-wide rate limit that hit while several groups were already stalled on a single contact's read. Not version-bumped — file I/O robustness only, doesn't change how any agent reads or judges a conversation.
+
+**Post-v1.4 change, 2026-10-13, no version bump:** added the "RE-CHECK ROWS" paragraph to the prompt template. Re-check rows (a ledgered contact drawn again after 8 or more new messages, or 30 days since the last read with any new message) now carry `read_from_message_num` in the to-do CSV, and the agent reads only from that message onward. First reads are unchanged and still read the full history. This changes what a re-check agent reads, not how a conversation is judged, and the output columns are unchanged. Before 2026-10-13, re-check agents read the whole history (25 did on 2026-10-12).
+
+**Post-v1.4 change, 2026-10-13 (second), no version bump:** the RE-CHECK ROWS paragraph now tells the agent to read back to an onboarding's opening message when that onboarding began before `read_from_message_num`. The first re-check batch (6 contacts) had one onboarding whose questions 1 and 2 fell before the checkpoint, and the agent recorded only questions 3 to 5.
