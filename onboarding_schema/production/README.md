@@ -2,7 +2,7 @@
 
 The weekly onboarding extraction. **Start with `weekly_runbook.md` in the pipeline repo (`scripts/onboarding/`)**, then run `06a_weekly_intake_status.R`.
 
-**Moved 2026-12-04:** the scripts and the runbook now live in the pipeline repo, `scripts/onboarding/`, run from its root as steps `06a` to `06e`. The working data (ledgers, tables, detector tables, to-do files, `results/` and `batch_history/todo/`) is in `data/nigeria/onboarding/`, which this repo reaches through its `data/` link. The copies still listed below are the originals. Do not run or edit them: the live versions are elsewhere.
+**Moved 2026-12-04:** the scripts and the runbook now live in the pipeline repo, `scripts/onboarding/`, run from its root as steps `06a` to `06e`. The working data (ledgers, tables, detector tables, to-do files, `results/` and `batch_history/todo/`) is in `data/nigeria/onboarding/`, which this repo reaches through its `data/` link. The originals are archived in `backups/moved_to_pipeline_2026-12-04/` (git-ignored). The lists below describe this folder as it was before the move.
 
 **Live files (this folder's top level):**
 - Process: `weekly_runbook.md`, `launch_template.md`, `bot_bugs_escalation_tracker.md`.
