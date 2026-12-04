@@ -1,8 +1,9 @@
 # onboarding_schema
 
 Design half: the episode model, the detector logic, the extraction prompts,
-and the validation record behind them. The runtime code eventually moves to
-the pipeline repository once it stops changing between batches — see
+and the validation record behind them. The runtime code moved to the
+pipeline repository on 2026-12-04 (`scripts/onboarding/`, steps `06a` to `06e`; the
+working data is in the pipeline's `data/nigeria/onboarding/`) — see
 `docs/episode_model_design.md` for the model itself and the repo-split
 principle in this repo's top-level `CLAUDE.md`.
 
