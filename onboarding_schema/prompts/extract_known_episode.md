@@ -134,14 +134,18 @@ SEVEN tags:
   said (the rejection is a bot bug, not a reason to withhold the answer);
   use this tag with no answer only when the true answer genuinely can't
   be pinned down. When a rejection is followed by a RETRY that the bot
-  eventually accepts, don't assume the bot's final accepted answer is
-  automatically the correct one to record — one case showed the
-  eventually-accepted answer differed in substance from the teacher's
-  original (and arguably more genuine) reply. Weigh both: if the original
-  reply reads as the teacher's real, considered answer and the later one
-  looks like they gave up and picked whatever the bot would accept, the
-  original may be the truer record even though the bot rejected it —
-  use judgment and note the discrepancy in possible_bot_bug either way
+  eventually accepts, record in the answer field the teacher's FIRST
+  deliberate, valid reply (their considered answer), not the bot's
+  eventually-accepted one. If the accepted value differs in substance,
+  begin possible_bot_bug with the fixed tag
+  ACCEPTED_DIFFERS: bot kept <the enum level the accepted reply maps to>
+  and then your usual one-sentence note (eg a rejected button "4" is
+  many_materials, a retried typed "Some" is some_teaching_aids, so write
+  ACCEPTED_DIFFERS: bot kept some_teaching_aids). The tag lets the cases
+  be counted by a text search. Exception: if the later reply is plainly
+  the teacher correcting themselves (they give a different answer on
+  purpose, not just to get past the bot), record the later one and do
+  not tag. If both replies are the same, no tag.
 - skipped_by_bot_error — this field is normally part of the question set
   you can see was used here (based on the OTHER fields that were asked),
   but the bot's flow jumped straight past it without ever presenting the
@@ -375,3 +379,7 @@ A derived "hybrid generation" analysis built on top of batch 1's structured outp
 **Post-v1.2 fix, 2026-09-15 (batch 4), no version bump:** added the "Launch checklist" section above and moved the launch-time preamble out to `launch_template.md`, after a batch's launch prompts omitted the `agent_group` output column for 4 of 5 agents, silently corrupting `is_audit_pass` downstream. Not version-bumped for the same reason as the scratch-subdirectory fix — this changes what output structure is required, not how any agent reads or judges a conversation.
 
 **Post-v1.2 fix, 2026-09-25, no version bump:** added an explicit "note the contact_id as unresolved and move on" fallback to the Method section's existing hang-mitigation instruction, after batch 21 (2026-09-24) lost multiple groups — and ultimately the whole 305-item batch, to an unrelated session-wide rate limit that hit while several groups were already stalled on a single contact's read. Not version-bumped — file I/O robustness only, doesn't change how any agent reads or judges a conversation.
+
+## v1.3 (2026-10-23) — rule for a rejected reply followed by an accepted retry
+
+Replaced the "weigh both, use judgment" wording under `answered_but_rejected_by_bot` with a fixed rule: record the teacher's first deliberate, valid reply in `answer`; where the bot's accepted value differs in substance, start `possible_bot_bug` with `ACCEPTED_DIFFERS: bot kept <level>`; a plain self-correction is recorded as the later answer, untagged. **Why:** in the 2026-10-23 batch, K2 and K6 each handled a rejected button followed by a different accepted typed label in opposite ways (one kept the original, one kept the accepted), so the same situation produced different answers. The bot keeps its accepted value, so the discrepancy is also a finding about the bot, and the tag makes it countable without a new column. Readings before this date (`known_v1.2`) used the earlier judgment wording and were not re-read; split them by `extracted_date` or `prompt_version`. The generator excludes a contact read under any version, so this bump does not re-queue earlier readings.

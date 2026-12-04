@@ -87,6 +87,28 @@ n_immature <- sum(!status$eligible)
 n_immature_processed <- sum(!status$eligible & status$processed)
 stopifnot(n_eligible_done + n_eligible_open + n_immature == n_total)
 
+# --- known-episode contacts held by the episode-start wait ---------------------
+# The generator holds a known episode until the episode's OWN start is wait_days old
+# (generate_extraction_todo.R, WAIT_DAYS). A contact whose first message is old enough
+# but whose episodes all started more recently is therefore not due yet, and is not
+# counted as an outstanding first read. Added 2026-11-18 after the 3 and 14 Nov batches
+# both showed the two scripts disagreeing on exactly these contacts.
+episode_starts <- read_csv(
+  file.path(production_dir, "episodes_with_end_v1.csv"),
+  col_select = c(contact_id, start_time),
+  show_col_types = FALSE
+) %>%
+  mutate(episode_start_date = as.Date(substr(start_time, 1, 10))) %>%
+  group_by(contact_id) %>%
+  summarise(earliest_episode_start = min(episode_start_date), .groups = "drop")
+
+held_by_episode_wait <- status %>%
+  filter(eligible, !processed) %>%
+  inner_join(episode_starts, by = "contact_id") %>%
+  filter(earliest_episode_start > data_end - wait_days)
+n_held_by_episode_wait <- nrow(held_by_episode_wait)
+n_eligible_open <- n_eligible_open - n_held_by_episode_wait
+
 # --- re-checks due ------------------------------------------------------------
 # Only contacts still in the zero-match population are re-checked, as in
 # generate_extraction_todo.R. A contact with a detector episode now has a
@@ -118,6 +140,7 @@ cat("Data window ends:", format(data_end), "| wait rule:", wait_days, "days",
 cat("Nigeria contacts:", n_total, "\n")
 cat("  eligible and processed:", n_eligible_done, "\n")
 cat("  eligible, NOT processed (first reads due):", n_eligible_open, "\n")
+cat("  eligible by first message but held until their episode is", wait_days, "days old:", n_held_by_episode_wait, "\n")
 cat("  still maturing (under", wait_days, "days):", n_immature,
     "of which already processed:", n_immature_processed, "\n")
 cat("Re-checks due (zero-match ledger):\n")

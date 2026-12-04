@@ -70,6 +70,30 @@ onb_all <- read_csv(
   show_col_types = FALSE
 )
 
+# Added 2026-10-16. The pipeline's broadcast filter (01_clean.R) drops contacts who
+# only ever received a broadcast and never replied, so they are no longer in the
+# clean message data. The onboarding tables still hold their readings. Leave them
+# out of Row 3, as the dashboard's other rows do. The first-message-date check
+# further down still stops the build if any OTHER contact is missing from the data.
+excluded_path <- file.path(pipeline_dir, "data/excluded_broadcast_only_contacts.csv")
+if (file.exists(excluded_path)) {
+  excluded_contacts <- read_csv(
+    excluded_path,
+    col_select = contact_id,
+    show_col_types = FALSE
+  )
+  n_before_exclusion <- n_distinct(onb_all$contact_id)
+  onb_all <- onb_all %>%
+    filter(!contact_id %in% excluded_contacts$contact_id)
+  cat(
+    "Broadcast-only contacts left out of Row 3:",
+    n_before_exclusion - n_distinct(onb_all$contact_id),
+    "| contacts remaining:",
+    n_distinct(onb_all$contact_id),
+    "\n"
+  )
+}
+
 # Which rows count as a reading. The 10% audit sample carries is_audit_pass = TRUE
 # on the FIRST (and often only) reading, so dropping every flagged row also drops
 # the whole sample from the funnel: 797 contacts at 2026-10-09 appear ONLY in

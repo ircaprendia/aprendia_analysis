@@ -224,6 +224,14 @@ If genuine onboarding DID happen:
   completeness_fraction (based on the question set actually observed, not
   a fixed generation number), furthest_question_reached (write "none" if
   no question was ever presented).
+- REJECTED REPLY THEN ACCEPTED RETRY (when onboarding was found): record
+  in the answer field the teacher's FIRST deliberate, valid reply, not
+  the bot's eventually-accepted one. If the accepted value differs in
+  substance, begin possible_bot_bug with the fixed tag
+  ACCEPTED_DIFFERS: bot kept <the enum level the accepted reply maps to>
+  and then your usual one-sentence note. Exception: if the later reply
+  is plainly the teacher correcting themselves, record the later one and
+  do not tag. If both replies are the same, no tag.
 - BOT-BUG NOTE (lightweight): if you notice the bot malfunctioning, note
   it in one sentence as possible_bot_bug. Two patterns are already known
   to be common: (1) the old-gen script sometimes silently skips
@@ -377,3 +385,7 @@ Added an explicit instruction under priority-order step 1: pair each course-acce
 **Post-v1.4 change, 2026-10-13, no version bump:** added the "RE-CHECK ROWS" paragraph to the prompt template. Re-check rows (a ledgered contact drawn again after 8 or more new messages, or 30 days since the last read with any new message) now carry `read_from_message_num` in the to-do CSV, and the agent reads only from that message onward. First reads are unchanged and still read the full history. This changes what a re-check agent reads, not how a conversation is judged, and the output columns are unchanged. Before 2026-10-13, re-check agents read the whole history (25 did on 2026-10-12).
 
 **Post-v1.4 change, 2026-10-13 (second), no version bump:** the RE-CHECK ROWS paragraph now tells the agent to read back to an onboarding's opening message when that onboarding began before `read_from_message_num`. The first re-check batch (6 contacts) had one onboarding whose questions 1 and 2 fell before the checkpoint, and the agent recorded only questions 3 to 5.
+
+## v1.5 (2026-10-23) — rule for a rejected reply followed by an accepted retry
+
+Added the "REJECTED REPLY THEN ACCEPTED RETRY" rule, the same as `extract_known_episode.md` v1.3: record the teacher's first deliberate, valid reply; tag a differing bot-accepted value with `ACCEPTED_DIFFERS:` at the start of `possible_bot_bug`. Applies only where an onboarding was found. Earlier readings (`no_start_v1.4`) were not re-read. The generator excludes a contact read under any version, so this bump does not re-queue earlier readings.

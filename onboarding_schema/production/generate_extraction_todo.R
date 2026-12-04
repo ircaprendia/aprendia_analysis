@@ -73,8 +73,8 @@ batch_order_seed <- 20260914
 # v0.1/v0.2/v0.3 were pre-production pilots (never persisted to the ledger);
 # v1.0 is the first production release. Future bumps increment by 0.1 (v1.1,
 # v1.2, ...) unless a major redesign justifies a full version bump.
-prompt_version_known <- "known_v1.2"
-prompt_version_zero <- "no_start_v1.4"
+prompt_version_known <- "known_v1.3"
+prompt_version_zero <- "no_start_v1.5"
 
 # fraction of each to-do batch held back for double-coding (audit sample)
 audit_sample_rate <- 0.10
